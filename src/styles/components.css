@@ -425,3 +425,19 @@ button[type="submit"]:disabled {
   margin-top: 5px;
   margin-bottom: 0;
 }
+
+/* ─── Lead form: one-tap qualifier pills ─────────────────────────────────── */
+.pill-group { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+.pill-group legend { font-size: 0.85rem; font-weight: 600; color: var(--color-text-primary); margin-bottom: 8px; padding: 0; }
+.pill-group .optional { font-weight: 400; color: var(--color-text-muted); }
+.pill-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill-option { position: relative; cursor: pointer; }
+.pill-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pill-option span {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+  background: var(--color-bg-white); font-size: 0.9rem; color: var(--color-text-secondary);
+  transition: background .15s, border-color .15s, color .15s;
+}
+.pill-option input:checked + span { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.pill-option input:focus-visible + span { outline: 2px solid var(--color-cta); outline-offset: 2px; }

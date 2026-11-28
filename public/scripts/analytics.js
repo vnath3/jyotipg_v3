@@ -39,3 +39,22 @@ if (dismissWa) {
     if (typeof gtag !== 'undefined') gtag('event', 'sticky_wa_dismissed');
   });
 }
+
+// Every contact tap, including plain text links (the button-only listener
+// above missed inline WhatsApp/call links). One event name, so GA4 can
+// report contact intent by method and page.
+document.addEventListener('click', function (e) {
+  const link = e.target.closest && e.target.closest('a[href]');
+  if (!link || typeof gtag === 'undefined') return;
+  const href = link.getAttribute('href') || '';
+  let method = null;
+  if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp') !== -1) method = 'whatsapp';
+  else if (href.indexOf('tel:') === 0) method = 'call';
+  else if (href.indexOf('maps.google') !== -1 || href.indexOf('google.com/maps') !== -1 || href.indexOf('goo.gl/maps') !== -1) method = 'map';
+  if (!method) return;
+  gtag('event', 'contact_tap', {
+    method: method,
+    page: location.pathname,
+    placement: link.closest('.sticky-wa') ? 'sticky_bar' : link.closest('.navbar') ? 'menu' : link.closest('footer') ? 'footer' : 'page'
+  });
+});
