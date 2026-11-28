@@ -1,29 +1,35 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap');
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --color-bg-base: #F7F4F0;
-  --color-bg-white: #FFFFFF;
-  --color-bg-subtle: #F0EBE3;
-  --color-primary: #0F6E56;
-  --color-primary-hover: #0A5A45;
-  --color-primary-light: #1D9E75;
-  --color-primary-pale: #E1F5EE;
-  --color-cta: #C17B2E;
-  --color-cta-hover: #A8681F;
-  --color-cta-light: #F5ECD9;
-  --color-text-primary: #1A1A1A;
-  --color-text-secondary: #5A5A5A;
-  --color-text-muted: #8A8A8A;
-  --color-border: #E5E0D8;
-  --color-border-strong: #C8BFB3;
+  /* Warm, editorial neutrals — cream rather than white, deep forest-green
+     rather than teal-SaaS green, a richer terracotta CTA. Chosen for a
+     family-trust read (parents vetting safety), not a booking-app read. */
+  --color-bg-base: #FAF4EC;
+  --color-bg-white: #FFFDF9;
+  --color-bg-subtle: #F2E8D9;
+  --color-primary: #1C4F3E;
+  --color-primary-hover: #15392D;
+  --color-primary-light: #3F8468;
+  --color-primary-pale: #E6EFE8;
+  --color-cta: #B35E27;
+  --color-cta-hover: #964C1D;
+  --color-cta-light: #F7E9D6;
+  --color-text-primary: #2A211A;
+  --color-text-secondary: #5F5248;
+  --color-text-muted: #8C8072;
+  --color-border: #E6DBC8;
+  --color-border-strong: #CBB999;
   --font-main: 'Inter', sans-serif;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --shadow-card: 0 1px 4px rgba(0,0,0,0.07);
-  --transition: 0.18s ease;
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 10px rgba(42, 33, 26, 0.07);
+  --shadow-card-hover: 0 10px 28px rgba(42, 33, 26, 0.12);
+  --transition: 0.2s ease;
 }
 
 html { scroll-behavior: smooth; }
@@ -40,6 +46,13 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 
+h1, h2, h3,
+.section-heading, .pricing-price, .stat-number, .navbar-logo, .sidebar-price {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 .container {
   max-width: 1100px;
   margin: 0 auto;
@@ -55,15 +68,16 @@ section { padding: 48px 0; }
   font-weight: 600;
   color: var(--color-primary);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   margin-bottom: 10px;
+  font-family: var(--font-main);
 }
 
 .section-heading {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 600;
   color: var(--color-text-primary);
-  line-height: 1.25;
+  line-height: 1.2;
   margin-bottom: 14px;
 }
 
@@ -75,6 +89,6 @@ section { padding: 48px 0; }
 }
 
 @media (min-width: 768px) {
-  section { padding: 80px 0; }
-  .section-heading { font-size: 1.9rem; }
+  section { padding: 88px 0; }
+  .section-heading { font-size: 2.1rem; }
 }
