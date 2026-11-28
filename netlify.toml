@@ -2,6 +2,14 @@
   command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  # Astro 5.18's engines field requires Node 18.20.8+, ^20.3.0, or >=22.0.0.
+  # Without this pin, Netlify falls back to its platform default, which can
+  # be an older patch version outside that range -- every recent deploy on
+  # this site (including ones unrelated to any app code change) has been
+  # failing during the build step for exactly this reason.
+  NODE_VERSION = "22"
+
 [functions]
   directory = "netlify/functions"
 
