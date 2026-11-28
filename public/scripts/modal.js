@@ -62,8 +62,11 @@ async function submitForm(formId, successId, formType) {
       return;
     }
 
-    // Validate phone — strip spaces, check 10 digits
-    const phoneRaw = phoneField.value.replace(/\s+/g, '');
+    // Validate phone — accept "98765 43210", "98765-43210", "+91 98765 43210"
+    // or "098765 43210": keep digits, drop a leading 91 / 0, need 10 digits.
+    let phoneRaw = phoneField.value.replace(/\D/g, '');
+    if (phoneRaw.length === 12 && phoneRaw.startsWith('91')) phoneRaw = phoneRaw.slice(2);
+    if (phoneRaw.length === 11 && phoneRaw.startsWith('0')) phoneRaw = phoneRaw.slice(1);
     if (!/^\d{10}$/.test(phoneRaw)) {
       phoneField.classList.add('input-error');
       const err = document.createElement('p');

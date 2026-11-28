@@ -35,6 +35,7 @@ const dismissWa = document.getElementById('dismissWa');
 if (dismissWa) {
   dismissWa.addEventListener('click', () => {
     document.getElementById('stickyWa').style.display = 'none';
+    document.body.classList.add('wa-dismissed');
     if (typeof gtag !== 'undefined') gtag('event', 'sticky_wa_dismissed');
   });
 }

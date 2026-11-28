@@ -1,12 +1,30 @@
 const hamburger = document.getElementById('hamburger');
 const navOverlay = document.getElementById('navOverlay');
 
-function openNav() { document.body.classList.add('nav-open'); }
-function closeNav() { document.body.classList.remove('nav-open'); }
+function setNav(open) {
+  document.body.classList.toggle('nav-open', open);
+  if (hamburger) {
+    hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+}
+function openNav() { setNav(true); }
+function closeNav() { setNav(false); }
 
-if (hamburger) hamburger.addEventListener('click', openNav);
+if (hamburger) {
+  hamburger.addEventListener('click', function () {
+    setNav(!document.body.classList.contains('nav-open'));
+  });
+}
 if (navOverlay) navOverlay.addEventListener('click', closeNav);
 
-document.querySelectorAll('.navbar-drawer a').forEach(function(link) {
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
+    closeNav();
+    if (hamburger) hamburger.focus();
+  }
+});
+
+document.querySelectorAll('.navbar-drawer a').forEach(function (link) {
   link.addEventListener('click', closeNav);
 });
