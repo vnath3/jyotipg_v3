@@ -64,7 +64,7 @@ section { padding: 48px 0; }
 
 .section-eyebrow {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--color-primary);
   text-transform: uppercase;
