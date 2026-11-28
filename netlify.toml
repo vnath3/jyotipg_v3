@@ -13,7 +13,122 @@
 [functions]
   directory = "netlify/functions"
 
+# Old site (before the Astro rebuild) served pages under /pages/.
+# Google still lists those addresses with outdated prices and claims,
+# so send them permanently to the matching new page. The previous
+# catch-all (every unknown URL -> homepage with status 200) hid this
+# from Google; unknown URLs now get a real 404 (src/pages/404.astro).
+
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/pages/admissions-contact.html"
+  to = "/admissions-contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/admissions-contact"
+  to = "/admissions-contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/affordable-pricing.html"
+  to = "/affordable-pricing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/affordable-pricing"
+  to = "/affordable-pricing/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/coaching-proximity.html"
+  to = "/coaching-proximity/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/coaching-proximity"
+  to = "/coaching-proximity/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/curfew-caretaker-policy.html"
+  to = "/curfew-caretaker-policy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/curfew-caretaker-policy"
+  to = "/curfew-caretaker-policy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/meals-and-facilities.html"
+  to = "/meals-and-facilities/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/meals-and-facilities"
+  to = "/meals-and-facilities/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/neet-study-environment.html"
+  to = "/neet-study-environment/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/neet-study-environment"
+  to = "/neet-study-environment/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/safety-and-hygiene.html"
+  to = "/safety-and-hygiene/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/safety-and-hygiene"
+  to = "/safety-and-hygiene/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/student-life.html"
+  to = "/student-life/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/student-life"
+  to = "/student-life/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/testimonials-parent-feedback.html"
+  to = "/testimonials-parent-feedback/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/testimonials-parent-feedback"
+  to = "/testimonials-parent-feedback/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pages/*"
+  to = "/"
+  status = 301
+  force = true

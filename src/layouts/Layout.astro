@@ -5,6 +5,7 @@ export interface Props {
   canonical?: string;
   ogImage?: string;
   schema?: string;
+  noindex?: boolean;
 }
 const {
   title,
@@ -12,12 +13,14 @@ const {
   canonical = Astro.url.href,
   ogImage = '/images/Jyoti_PG_Hero.jpg',
   schema,
+  noindex = false,
 } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  {noindex && <meta name="robots" content="noindex" />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -136,6 +139,14 @@ const {
               <input type="tel" id="av-phone" name="phone" required maxlength="16" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" style="border-radius: 0 var(--radius-sm) var(--radius-sm) 0; flex:1;" />
             </div>
           </div>
+          <fieldset class="form-group pill-group">
+            <legend>College <span class="optional">(optional)</span></legend>
+            <div class="pill-options"><label class="pill-option"><input type="radio" name="college" value="deogiri" /><span>Deogiri</span></label><label class="pill-option"><input type="radio" name="college" value="diems" /><span>DIEMS</span></label><label class="pill-option"><input type="radio" name="college" value="other" /><span>Other</span></label></div>
+          </fieldset>
+          <fieldset class="form-group pill-group">
+            <legend>Moving in <span class="optional">(optional)</span></legend>
+            <div class="pill-options"><label class="pill-option"><input type="radio" name="move_in" value="this_month" /><span>This month</span></label><label class="pill-option"><input type="radio" name="move_in" value="next_month" /><span>Next month</span></label><label class="pill-option"><input type="radio" name="move_in" value="later" /><span>Later</span></label></div>
+          </fieldset>
           <button type="submit" class="btn-primary" style="width:100%;">Check Availability</button>
           <p class="form-note">By submitting, you agree to be contacted via WhatsApp/call.</p>
         </form>
@@ -158,6 +169,14 @@ const {
               <input type="tel" id="vs-phone" name="phone" required maxlength="16" inputmode="tel" autocomplete="tel-national" placeholder="98765 43210" style="border-radius: 0 var(--radius-sm) var(--radius-sm) 0; flex:1;" />
             </div>
           </div>
+          <fieldset class="form-group pill-group">
+            <legend>College <span class="optional">(optional)</span></legend>
+            <div class="pill-options"><label class="pill-option"><input type="radio" name="college" value="deogiri" /><span>Deogiri</span></label><label class="pill-option"><input type="radio" name="college" value="diems" /><span>DIEMS</span></label><label class="pill-option"><input type="radio" name="college" value="other" /><span>Other</span></label></div>
+          </fieldset>
+          <fieldset class="form-group pill-group">
+            <legend>Moving in <span class="optional">(optional)</span></legend>
+            <div class="pill-options"><label class="pill-option"><input type="radio" name="move_in" value="this_month" /><span>This month</span></label><label class="pill-option"><input type="radio" name="move_in" value="next_month" /><span>Next month</span></label><label class="pill-option"><input type="radio" name="move_in" value="later" /><span>Later</span></label></div>
+          </fieldset>
           <button type="submit" class="btn-primary" style="width:100%;">Schedule Visit</button>
           <p class="form-note">By submitting, you agree to be contacted via WhatsApp/call.</p>
         </form>

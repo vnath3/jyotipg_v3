@@ -8,6 +8,8 @@ function openModal(tabId) {
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
   if (tabId) switchTab(tabId);
+  // Funnel: opens vs submits shows how many people abandon the form.
+  if (typeof gtag !== 'undefined') gtag('event', 'form_open', { form_type: tabId || 'availability', page: location.pathname });
 }
 function closeModal() {
   if (!modal) return;
@@ -115,7 +117,7 @@ async function submitForm(formId, successId, formType) {
 
       form.style.display = 'none';
       document.getElementById(successId).style.display = 'block';
-      if (typeof gtag !== 'undefined') gtag('event', 'form_submit', { form_type: formType });
+      if (typeof gtag !== 'undefined') gtag('event', 'form_submit', { form_type: formType, college: data.college || 'not_given', move_in: data.move_in || 'not_given' });
     } catch(err) {
       submitBtn.disabled = false;
       submitBtn.textContent = originalText;
