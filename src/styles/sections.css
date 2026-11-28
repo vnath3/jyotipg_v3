@@ -1,7 +1,7 @@
 /* ─── Hero ───────────────────────────────────────────────────────────────── */
 
 .hero {
-  background: var(--color-bg-base);
+  background: linear-gradient(180deg, var(--color-bg-subtle) 0%, var(--color-bg-base) 55%);
   padding: 56px 0 48px;
 }
 
@@ -13,21 +13,21 @@
   align-items: center;
 }
 
-.hero-image { order: -1; }
+.hero-image { order: -1; position: relative; }
 
 .hero-eyebrow {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--color-primary);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   display: block;
   margin-bottom: 14px;
 }
 .hero h1 {
-  font-size: 1.9rem;
+  font-size: 2rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
   color: var(--color-text-primary);
   margin-bottom: 18px;
 }
@@ -53,13 +53,26 @@
   border-radius: var(--radius-lg);
   object-fit: cover;
   aspect-ratio: 4/3;
+  box-shadow: 0 16px 40px rgba(42, 33, 26, 0.16);
+  position: relative;
+  z-index: 1;
+}
+/* Soft offset frame behind the hero photo — a small warm-boutique touch
+   that costs nothing and doesn't depend on photo quality. */
+.hero-image::before {
+  content: '';
+  position: absolute;
+  inset: 16px -16px -16px 16px;
+  background: var(--color-primary-pale);
+  border-radius: var(--radius-lg);
+  z-index: 0;
 }
 
 @media (min-width: 768px) {
   .hero { padding: 96px 0 80px; }
   .hero-grid { grid-template-columns: 1fr 1fr; gap: 60px; }
   .hero-image { order: 0; }
-  .hero h1 { font-size: 2.6rem; }
+  .hero h1 { font-size: 2.9rem; }
 }
 
 /* ─── Highlights ─────────────────────────────────────────────────────────── */
@@ -173,6 +186,17 @@
   aspect-ratio: 4/3;
   object-fit: cover;
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+  /* These are low-resolution phone snapshots shot under mismatched
+     lighting (fluorescent-green room vs. daylight exterior). A shared
+     grade ties them together visually; it can't add real sharpness or
+     resolution — that needs a reshoot. */
+  filter: sepia(0.08) saturate(1.08) contrast(1.05) brightness(1.02);
+}
+.gallery-grid img:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 @media (min-width: 480px) {

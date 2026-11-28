@@ -1,52 +1,56 @@
-/* Buttons — min-height ensures 44px tap target on all viewports */
+/* Buttons — min-height ensures 44px tap target on all viewports.
+   Pill-shaped rather than sharp rectangles: reads as approachable/warm
+   rather than a generic SaaS form button. */
 .btn-primary {
   display: inline-block;
   background: var(--color-cta);
   color: #fff;
   border: none;
-  padding: 13px 28px;
-  border-radius: var(--radius-sm);
+  padding: 13px 30px;
+  border-radius: var(--radius-pill);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  transition: background var(--transition);
+  transition: background var(--transition), transform var(--transition);
   font-family: var(--font-main);
   min-height: 44px;
 }
-.btn-primary:hover { background: var(--color-cta-hover); }
+.btn-primary:hover { background: var(--color-cta-hover); transform: translateY(-1px); }
 
 .btn-outline {
   display: inline-block;
   background: transparent;
   color: var(--color-primary);
   border: 1.5px solid var(--color-primary);
-  padding: 12px 26px;
-  border-radius: var(--radius-sm);
+  padding: 12px 28px;
+  border-radius: var(--radius-pill);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  transition: background var(--transition);
+  transition: background var(--transition), transform var(--transition);
   font-family: var(--font-main);
   min-height: 44px;
 }
-.btn-outline:hover { background: var(--color-primary-pale); }
+.btn-outline:hover { background: var(--color-primary-pale); transform: translateY(-1px); }
 
 .btn-whatsapp {
   display: inline-block;
-  background: #25D366;
+  background: #1F9E52;
   color: #fff;
   border: none;
-  padding: 11px 24px;
-  border-radius: var(--radius-sm);
+  padding: 11px 26px;
+  border-radius: var(--radius-pill);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
   font-family: var(--font-main);
   min-height: 44px;
+  transition: transform var(--transition);
 }
+.btn-whatsapp:hover { transform: translateY(-1px); }
 
 /* Cards */
 .card {
@@ -55,11 +59,12 @@
   border-radius: var(--radius-md);
   padding: 1.5rem;
   box-shadow: var(--shadow-card);
-  transition: border-color var(--transition), transform var(--transition);
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 .card:hover {
   border-color: var(--color-primary-light);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 /* Badges */
@@ -80,7 +85,9 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--color-bg-white);
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: saturate(140%) blur(8px);
+  -webkit-backdrop-filter: saturate(140%) blur(8px);
   border-bottom: 1px solid var(--color-border);
 }
 .navbar-inner {
@@ -184,8 +191,8 @@ body.nav-open .nav-overlay { display: block; }
 /* ─── Footer ─────────────────────────────────────────────────────────────── */
 
 .footer {
-  background: #1A1A1A;
-  color: #A0A0A0;
+  background: #211A14;
+  color: #B8ADA0;
   padding: 60px 0 32px;
 }
 
@@ -204,7 +211,7 @@ body.nav-open .nav-overlay { display: block; }
 }
 .footer a {
   display: block;
-  color: #A0A0A0;
+  color: #B8ADA0;
   text-decoration: none;
   font-size: 0.88rem;
   line-height: 2.2;
@@ -214,7 +221,7 @@ body.nav-open .nav-overlay { display: block; }
 
 /* Stacked and centred on mobile */
 .footer-bottom {
-  border-top: 1px solid #2A2A2A;
+  border-top: 1px solid #332A21;
   padding-top: 24px;
   font-size: 0.82rem;
   display: flex;
