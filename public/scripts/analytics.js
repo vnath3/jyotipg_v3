@@ -10,7 +10,19 @@ document.querySelectorAll('.btn-primary, .btn-outline, .btn-whatsapp').forEach(b
 
 let scrollMarks = { 25: false, 50: false, 75: false, 100: false };
 window.addEventListener('scroll', () => {
-  const pct = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+  const scrollableHeight = document.body.scrollHeight - window.innerHeight;
+  // Page is shorter than (or equal to) the viewport — there's nothing to
+  // scroll, so treat it as fully "viewed" instead of dividing by zero.
+  if (scrollableHeight <= 0) {
+    [25, 50, 75, 100].forEach(mark => {
+      if (!scrollMarks[mark]) {
+        scrollMarks[mark] = true;
+        if (typeof gtag !== 'undefined') gtag('event', 'scroll_depth', { depth: mark });
+      }
+    });
+    return;
+  }
+  const pct = Math.round((window.scrollY / scrollableHeight) * 100);
   [25, 50, 75, 100].forEach(mark => {
     if (pct >= mark && !scrollMarks[mark]) {
       scrollMarks[mark] = true;
