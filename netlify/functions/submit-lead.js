@@ -6,7 +6,9 @@ const buildCorsHeaders = function () {
   };
 };
 
-exports.handler = async function (event) {
+// ESM export: package.json declares "type": "module", so a CommonJS
+// `exports.handler` fails Netlify's function bundling step.
+export const handler = async function (event) {
   const corsHeaders = buildCorsHeaders();
 
   if (event.httpMethod === 'OPTIONS') {
