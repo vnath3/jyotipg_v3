@@ -2,6 +2,9 @@
   "name": "jyoti-pg-v2",
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": "18.20.8 || ^20.3.0 || >=22.0.0"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
