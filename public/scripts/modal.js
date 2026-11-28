@@ -81,13 +81,35 @@ async function submitForm(formId, successId, formType) {
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending...';
     try {
-      await fetch('/.netlify/functions/submit-lead', {
+      const response = await fetch('/.netlify/functions/submit-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, ...utms, phone: cleanPhone, form_type: formType, tenant: 'jyoti-pg' })
       });
+
       submitBtn.disabled = false;
       submitBtn.textContent = originalText;
+
+      if (!response.ok) {
+        let serverMessage = '';
+        try {
+          const errBody = await response.json();
+          serverMessage = errBody && errBody.message ? errBody.message : '';
+        } catch (parseErr) {
+          // response wasn't JSON — ignore, we'll show the generic message
+        }
+        console.error('Lead submission failed:', response.status, serverMessage);
+
+        form.querySelectorAll('.field-error').forEach(el => el.remove());
+        const err = document.createElement('p');
+        err.className = 'field-error';
+        err.textContent = "Something went wrong submitting your request. Please WhatsApp us directly at +91 99223 33305 so we don't miss you.";
+        submitBtn.parentNode.insertBefore(err, submitBtn.nextSibling);
+
+        if (typeof gtag !== 'undefined') gtag('event', 'form_submit_failed', { form_type: formType, status: response.status });
+        return;
+      }
+
       form.style.display = 'none';
       document.getElementById(successId).style.display = 'block';
       if (typeof gtag !== 'undefined') gtag('event', 'form_submit', { form_type: formType });
@@ -95,6 +117,14 @@ async function submitForm(formId, successId, formType) {
       submitBtn.disabled = false;
       submitBtn.textContent = originalText;
       console.error('Form error:', err);
+
+      form.querySelectorAll('.field-error').forEach(el => el.remove());
+      const errEl = document.createElement('p');
+      errEl.className = 'field-error';
+      errEl.textContent = "Couldn't reach our server. Please WhatsApp us directly at +91 99223 33305 so we don't miss you.";
+      submitBtn.parentNode.insertBefore(errEl, submitBtn.nextSibling);
+
+      if (typeof gtag !== 'undefined') gtag('event', 'form_submit_failed', { form_type: formType, status: 'network_error' });
     }
   });
 }

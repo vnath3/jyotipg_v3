@@ -24,8 +24,17 @@ exports.handler = async function (event) {
     };
   }
 
-  const submitUrl = process.env.GSHEET_WEBHOOK_URL || 'https://script.google.com/macros/s/AKfycbzzU_acZwfmI7ak9vGk6BvF9JU5rM2xGap3Cj6P659xVxKA3TEa2fMw-9jOinl4D9Mlpw/exec';
+  const submitUrl = process.env.GSHEET_WEBHOOK_URL;
   const tenantSlug = 'jyoti-pg';
+
+  if (!submitUrl) {
+    console.error('submit-lead misconfigured: GSHEET_WEBHOOK_URL env var is not set');
+    return {
+      statusCode: 500,
+      headers: corsHeaders,
+      body: JSON.stringify({ error: 'server_misconfigured' })
+    };
+  }
   const debugLogs = process.env.LEAD_DEBUG_LOGS === '1';
 
   const maskSensitive = function (value) {
@@ -52,7 +61,38 @@ exports.handler = async function (event) {
     };
   }
 
+  // Basic server-side validation — the client already checks these, but the
+  // endpoint is public and can be POSTed to directly, so don't trust the
+  // client alone.
+  const nameValue = typeof payload.name === 'string' ? payload.name.trim() : '';
+  const phoneValue = typeof payload.phone === 'string' ? payload.phone.trim() : '';
+  if (!nameValue) {
+    return {
+      statusCode: 400,
+      headers: corsHeaders,
+      body: JSON.stringify({ error: 'invalid_name' })
+    };
+  }
+  if (!/^\+?\d{10,15}$/.test(phoneValue.replace(/[\s-]/g, ''))) {
+    return {
+      statusCode: 400,
+      headers: corsHeaders,
+      body: JSON.stringify({ error: 'invalid_phone' })
+    };
+  }
+  // Simple honeypot: a hidden field the client never sets but a bot filling
+  // every field blindly might.
+  if (payload.website_url) {
+    return {
+      statusCode: 200,
+      headers: corsHeaders,
+      body: JSON.stringify({ status: 'ok', message: 'Lead captured' })
+    };
+  }
+
   const outboundPayload = Object.assign({}, payload, {
+    name: nameValue,
+    phone: phoneValue,
     identity_type: 'slug',
     identity_value: tenantSlug,
     tenant_slug: tenantSlug
@@ -87,17 +127,15 @@ exports.handler = async function (event) {
   }
 
   try {
+    // Send the fully-enriched payload (includes utm_source/utm_medium/
+    // utm_campaign/utm_content/utm_term from the client, plus the
+    // identity/tenant fields added above) — previously this rebuilt a
+    // narrow object from scratch and silently dropped every UTM field,
+    // so every lead in the Sheet looked like untracked organic traffic.
     const response = await fetch(submitUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name:       payload.name       || '',
-        phone:      payload.phone      || '',
-        form_type:  payload.form_type  || '',
-        source:     payload.source     || outboundPayload.source,
-        campaign:   payload.campaign   || outboundPayload.campaign,
-        tenant_slug: tenantSlug
-      })
+      body: JSON.stringify(outboundPayload)
     });
 
     const responseText = await response.text();
