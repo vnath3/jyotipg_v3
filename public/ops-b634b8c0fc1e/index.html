@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1C4F3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Leads · Jyoti Girls PG</title>
+<style>
+:root{--ink:#2A2320;--green:#1C4F3E;--soft:#E8F0EC;--line:#E6DDD2;--grey:#6F655C;--bg:#FAF6F0;--red:#B3261E;--amber:#B35E27;--amberSoft:#FBEBDD;--gold:#F6EDC9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}a{color:var(--green)}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:10px 14px}
+.top h1{font-size:16px;margin:0;font-weight:800;flex:1;color:var(--green)}.top h1 small{display:block;font-weight:500;color:var(--grey);font-size:12px}
+.btn{border:1.5px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:38px}
+.btn.fill{background:var(--green);color:#fff}.btn.cta{background:var(--amber);border-color:var(--amber);color:#fff}.btn.sm{padding:5px 12px;font-size:14px;min-height:34px}.btn.ghost{border-color:var(--line);color:var(--grey)}
+main{max-width:1100px;margin:0 auto;padding:14px 14px 80px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:720px){.kpis{grid-template-columns:repeat(5,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px}.kpi b{display:block;font-size:24px;line-height:1.1}.kpi span{color:var(--grey);font-size:13px}
+.kpi.warn{border-color:#e5a29d;background:#fdf1f0}.kpi.warn b{color:var(--red)}
+.tabs{display:flex;gap:4px;margin:14px 0 10px;overflow-x:auto}.tabs button{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--grey);white-space:nowrap}.tabs button[aria-selected=true]{background:var(--green);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13.5px;font-weight:600;cursor:pointer}.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.search{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-bottom:6px}
+.lead{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}.lead.overdue{border-color:#e5a29d;box-shadow:0 0 0 2px #fbe3e0}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.name{font-weight:800;font-size:16px}
+.pill{background:var(--soft);color:var(--green);border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:700}.pill.red{background:#fdecea;color:var(--red)}.pill.grey{background:#F0EBE4;color:var(--grey)}.pill.gold{background:var(--gold);color:#6b5000}.pill.amber{background:var(--amberSoft);color:var(--amber)}
+.when{color:var(--grey);font-size:12.5px;margin-left:auto}.meta{color:var(--grey);font-size:12.5px;margin:3px 0 0}
+.phone{font-size:17px;font-weight:700;margin:6px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,textarea,input.f{border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff;min-height:38px}textarea{width:100%;margin-top:8px;min-height:40px;resize:vertical}
+.extra{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.extra label{font-size:12.5px;color:var(--grey);display:flex;flex-direction:column;gap:3px}
+.sec{margin:6px 0 16px}.sec h2{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px}.sec h2 .n{background:var(--green);color:#fff;border-radius:999px;padding:0 8px;font-size:12.5px}
+.grid{display:grid;gap:12px}@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.card h2{margin:0 0 10px;font-size:15px}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13.5px}.bar i{display:block;height:10px;border-radius:5px;background:var(--green);min-width:2px}.bar span:first-child{width:118px;color:var(--grey);flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}.tbl td,.tbl th{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line)}.tbl th{color:var(--grey);font-weight:600;font-size:12.5px}
+.empty{color:var(--grey);padding:18px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:14px}.note{color:var(--grey);font-size:12.5px}
+.beds{display:grid;gap:10px}@media(min-width:720px){.beds{grid-template-columns:repeat(3,1fr)}}
+.bed{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:10px 12px}.bed.reserved{border-left-color:#C99A2E}.bed.occupied{border-left-color:var(--grey)}
+.bed .row b{font-size:15px}.bed .extra input,.bed .extra select{width:100%}
+#login{max-width:340px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}#login h1{margin:0 0 4px;font-size:20px;color:var(--green)}#login input{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin:12px 0}
+dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 24px)}dialog::backdrop{background:rgba(30,20,10,.45)}
+.dlg{padding:18px}.dlg h2{margin:0 0 12px;font-size:18px;color:var(--green)}.dlg label{display:block;font-size:13px;color:var(--grey);margin:10px 0 4px}.dlg input,.dlg select,.dlg textarea{width:100%}
+.err{color:var(--red);min-height:20px;font-size:13.5px}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;z-index:20}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<section id="login" hidden>
+  <h1>Jyoti Girls PG</h1><div class="note">Leads dashboard. Authorised access only.</div>
+  <form id="loginForm"><input type="text" name="username" value="admin" autocomplete="username" hidden><input id="pw" name="password" type="password" placeholder="Password" autocomplete="current-password" required><label style="display:flex;gap:8px;align-items:center;margin:10px 0;font-size:14px"><input type="checkbox" id="remember" checked style="width:auto;margin:0"> Keep me signed in on this phone (30 days)</label><div class="err" id="loginErr" role="alert"></div><button class="btn fill" style="width:100%;justify-content:center">Sign in</button></form>
+</section>
+
+<div id="app" hidden>
+  <header class="top"><h1>Jyoti PG · Leads <small id="sub"></small></h1><button class="btn sm cta" id="addBtn">+ Lead</button><button class="btn sm" id="refresh" aria-label="Refresh">↻</button><button class="btn sm ghost" id="logout">Sign out</button></header>
+  <main>
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="today">Today</button>
+      <button role="tab" aria-selected="false" data-tab="leads">All leads</button>
+      <button role="tab" aria-selected="false" data-tab="beds">Beds</button>
+      <button role="tab" aria-selected="false" data-tab="insights">Insights</button>
+    </div>
+    <section id="tab-today"></section>
+    <section id="tab-leads" hidden><input class="search" id="q" type="search" placeholder="Search name or number"><div class="chips" id="chips"></div><div id="list"></div></section>
+    <section id="tab-beds" hidden></section>
+    <section id="tab-insights" hidden></section>
+  </main>
+</div>
+
+<dialog id="addDlg"><form class="dlg" id="addForm" method="dialog">
+  <h2>Add a lead</h2>
+  <div class="note">For enquiries that came by WhatsApp, phone, walk-in or referral, so every enquiry is in one list.</div>
+  <label for="a-name">Name *</label><input class="f" id="a-name" name="name" required maxlength="60">
+  <label for="a-phone">Mobile number *</label><input class="f" id="a-phone" name="phone" type="tel" inputmode="tel" required maxlength="16" placeholder="98765 43210">
+  <label for="a-channel">How did they reach you? *</label><select id="a-channel" name="channel" required></select>
+  <label for="a-college">College</label><select id="a-college" name="college"></select>
+  <label for="a-move">Moving in</label><select id="a-move" name="move_in"></select>
+  <label for="a-notes">Notes</label><textarea id="a-notes" name="notes" maxlength="500" placeholder="e.g. Parent called, wants to visit Sunday"></textarea>
+  <div class="err" id="addErr" role="alert"></div>
+  <div class="actions" style="margin-top:6px"><button class="btn fill" id="addSave" value="save">Save lead</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+
+<script>
+(function(){
+  var STATUS={new:'New',contacted:'Contacted',visit_booked:'Visit booked',visited:'Visited',token_paid:'Token paid',moved_in:'Moved in',lost:'Lost'};
+  var STAGES=['contacted','visit_booked','visited','token_paid','moved_in'];
+  var COLLEGE={deogiri:'Deogiri',diems:'DIEMS',other:'Other college'};
+  var MOVE={this_month:'This month',next_month:'Next month',later:'Later'};
+  var CHANNEL={website:'Website form',whatsapp:'WhatsApp',call:'Phone call',walk_in:'Walk-in',referral:'Referral',listing:'Listing site',other:'Other'};
+  var LOST={price:'Rent too high',no_food:'Wanted food included',sharing:'Wanted different sharing',distance:'Too far',chose_other:'Chose another PG',parents:'Parents said no',no_answer:'Not answering',other:'Other'};
+  var BEDST={free:'Free',reserved:'Reserved',occupied:'Occupied'};
+  var MAPS='https://www.google.com/maps/dir/?api=1&destination=19.864283,75.332836';
+  var CALL_TARGET=60,STALE_H=24,FOLLOW_H=24;
+  var state={data:null,tab:'today',filter:'all',q:''};
+  var $=function(s){return document.querySelector(s)};
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function api(path,opts){opts=opts||{};opts.headers=Object.assign({'x-requested-with':'fetch'},opts.headers||{});opts.credentials='same-origin';return fetch('/api/admin/'+path,opts)}
+  function post(path,body){return api(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})}
+  function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
+  function show(loggedIn){$('#login').hidden=loggedIn;$('#app').hidden=!loggedIn}
+  function opts(map,sel,blank){return(blank!=null?'<option value="">'+esc(blank)+'</option>':'')+Object.keys(map).map(function(k){return'<option value="'+k+'"'+(sel===k?' selected':'')+'>'+esc(map[k])+'</option>'}).join('')}
+  function ago(iso){var m=Math.round((Date.now()-new Date(iso))/60000);if(m<1)return'just now';if(m<60)return m+' min ago';var h=Math.round(m/60);if(h<24)return h+' h ago';return Math.round(h/24)+' d ago'}
+  function mins(m){if(m==null)return'–';if(m<60)return m+' min';var h=Math.round(m/6)/10;return h<48?h+' h':Math.round(h/24)+' d'}
+  // visit_at is stored as Indian local time ("2026-12-01T17:30").
+  function visitDate(v){return v?new Date(v.length===16?v+':00+05:30':v):null}
+  function visitLabel(v){var d=visitDate(v);if(!d)return'';return d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
+  function istDay(d){return new Date(new Date(d).getTime()+330*60000).toISOString().slice(0,10)}
+  function pageLabel(p){p=String(p||'');if(p==='/'||p==='')return'homepage';return p.replace(/^\/|\/$/g,'').replace(/-/g,' ')}
+  function first(n){return String(n||'').split(' ')[0]}
+  function waText(l){
+    var n=first(l.name);
+    switch(l.status){
+      case'visit_booked':return'Namaste '+n+', confirming your visit to Jyoti Girls PG'+(l.visit_at?' on '+visitLabel(l.visit_at):'')+'. Directions: '+MAPS+' . Please WhatsApp us if the time changes.';
+      case'visited':return'Namaste '+n+', thank you for visiting Jyoti Girls PG. Do you or your parents have any questions? Paying the token confirms your bed.';
+      case'token_paid':return'Namaste '+n+', your bed at Jyoti Girls PG is confirmed. Please share your move-in date and we will keep the room ready.';
+      case'moved_in':return'Namaste '+n+', we hope you are settling in well at Jyoti Girls PG. If you are happy with your stay, a Google review would really help other students find us. Thank you!';
+      case'lost':return'Namaste '+n+', this is Jyoti Girls PG, Osmanpura. A bed is opening up soon, in case you are still looking.';
+      default:return'Namaste '+n+', this is Jyoti Girls PG, Osmanpura. Thank you for your enquiry. Twin sharing is ₹5,000 per bed/month (food not included). When would you like to come and see the room?';
+    }
+  }
+  function load(){return api('data?days=30').then(function(r){if(r.status===401){show(false);return null}if(!r.ok)return r.json().catch(function(){return{}}).then(function(b){throw new Error(b.error||r.status)});return r.json()}).then(function(d){if(!d)return;state.data=d;show(true);render()}).catch(function(e){show(true);$('#tab-today').innerHTML='<div class="empty">Could not load data ('+esc(e.message)+'). If this is new, the Google Sheet is not connected yet. Tap ↻ to retry.</div>'})}
+  function kpi(label,value,cls){return'<div class="kpi'+(cls?' '+cls:'')+'"><b>'+esc(value)+'</b><span>'+esc(label)+'</span></div>'}
+
+  function render(){
+    var d=state.data,s=d.summary;
+    $('#sub').textContent=d.storage==='file'?'Local test data':'Google Sheet connected';
+    $('#kpis').innerHTML=kpi('Call now',s.response.waiting,s.response.overdue>0?'warn':'')+kpi('New today',s.totals.today)+kpi('Visits coming up',s.totals.visitsUpcoming)+kpi('Moved in (30 days)',s.totals.movedIn)+kpi('Beds free',s.beds.total?s.beds.free+' / '+s.beds.total:'Set up');
+    var counts={all:d.leads.length};Object.keys(STATUS).forEach(function(k){counts[k]=s.byStatus[k]||0});
+    $('#chips').innerHTML=['all'].concat(Object.keys(STATUS)).map(function(k){return'<button class="chip" data-f="'+k+'" aria-pressed="'+(state.filter===k)+'">'+(k==='all'?'All':STATUS[k])+' '+counts[k]+'</button>'}).join('');
+    renderToday();renderList();renderBeds();renderInsights();
+  }
+
+  function bedOptions(l){
+    var beds=state.data.beds.filter(function(b){return b.status==='free'||b.lead_id===l.id||b.bed_id===l.bed_id});
+    return'<option value="">'+(state.data.beds.length?'Choose bed':'Add beds first')+'</option>'+beds.map(function(b){return'<option value="'+esc(b.bed_id)+'"'+(b.bed_id===l.bed_id?' selected':'')+'>'+esc(b.bed_id)+(b.room?' · '+esc(b.room):'')+(b.status!=='free'&&b.lead_id!==l.id?' ('+BEDST[b.status]+')':'')+'</option>'}).join('');
+  }
+  function card(l){
+    var ageMin=(Date.now()-new Date(l.created_at))/60000,overdue=l.status==='new'&&ageMin>CALL_TARGET,b='';
+    if(l.college)b+='<span class="pill">'+esc(COLLEGE[l.college]||l.college)+'</span>';
+    if(l.move_in)b+='<span class="pill amber">'+esc(MOVE[l.move_in]||l.move_in)+'</span>';
+    if(l.channel&&l.channel!=='website')b+='<span class="pill grey">'+esc(CHANNEL[l.channel]||l.channel)+'</span>';
+    if(l.form_type==='visit')b+='<span class="pill gold">Wants a visit</span>';
+    if(overdue)b+='<span class="pill red">Not called · '+mins(Math.round(ageMin))+'</span>';
+    if(Number(l.repeats)>0)b+='<span class="pill gold">↻ asked '+(Number(l.repeats)+1)+'×</span>';
+    if(l.contacted_at)b+='<span class="pill grey">Called after '+mins(Math.max(0,Math.round((new Date(l.contacted_at)-new Date(l.created_at))/60000)))+'</span>';
+    var meta=[l.status==='visit_booked'&&l.visit_at?'Visit: '+visitLabel(l.visit_at):'',l.bed_id?'Bed '+l.bed_id:'',[l.city,l.region].filter(Boolean).join(', '),l.device,l.source&&l.channel==='website'?'from '+pageLabel(l.source):''].filter(Boolean).join(' · ');
+    var extra='';
+    if(l.status==='lost')extra+='<label>Why lost<select data-act="lost_reason">'+opts(LOST,l.lost_reason,'Choose reason')+'</select></label>';
+    if(l.status==='visit_booked'||l.status==='visited')extra+='<label>Visit date & time<input class="f" type="datetime-local" data-act="visit_at" value="'+esc(l.visit_at)+'"></label>';
+    if(l.status==='token_paid'||l.status==='moved_in')extra+='<label>Bed<select data-act="bed_id">'+bedOptions(l)+'</select></label>';
+    extra+='<label>College<select data-act="college">'+opts(COLLEGE,l.college,'Not known')+'</select></label><label>Moving in<select data-act="move_in">'+opts(MOVE,l.move_in,'Not known')+'</select></label>';
+    return'<div class="lead'+(overdue?' overdue':'')+'" data-id="'+esc(l.id)+'"><div class="row"><span class="name">'+esc(l.name)+'</span>'+b+'<span class="when" title="'+esc(l.created_at)+'">'+ago(l.created_at)+'</span></div>'+(meta?'<div class="meta">'+esc(meta)+'</div>':'')+
+      '<div class="phone">+91 '+esc(l.phone)+'</div><div class="actions"><a class="btn fill sm" href="tel:+91'+esc(l.phone)+'">Call</a><a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/91'+esc(l.phone)+'?text='+encodeURIComponent(waText(l))+'">WhatsApp</a><select data-act="status" aria-label="Status">'+opts(STATUS,l.status)+'</select></div>'+
+      '<div class="extra">'+extra+'</div><textarea data-act="notes" placeholder="Notes (saved when you tap away)" maxlength="500">'+esc(l.notes)+'</textarea></div>';
+  }
+  function section(title,rows,emptyText){return'<div class="sec"><h2>'+esc(title)+' <span class="n">'+rows.length+'</span></h2>'+(rows.length?rows.map(card).join(''):'<div class="empty">'+esc(emptyText)+'</div>')+'</div>'}
+  function renderToday(){
+    var L=state.data.leads,now=Date.now(),today=istDay(new Date()),tomorrow=istDay(new Date(now+86400000));
+    var callNow=L.filter(function(l){return l.status==='new'}).sort(function(a,b){return a.created_at.localeCompare(b.created_at)});
+    var visits=L.filter(function(l){if(l.status!=='visit_booked')return false;if(!l.visit_at)return true;var d=istDay(visitDate(l.visit_at));return d<=tomorrow}).sort(function(a,b){return String(a.visit_at||'0').localeCompare(String(b.visit_at||'0'))});
+    var follow=L.filter(function(l){return l.status==='visited'&&now-new Date(l.updated_at)>FOLLOW_H*3600000});
+    var noBed=L.filter(function(l){return(l.status==='token_paid'||l.status==='moved_in')&&!l.bed_id});
+    var html=section('Call now',callNow,'Nobody waiting. Every new enquiry has been called.')+
+      section('Visits today & tomorrow (or no time set)',visits,'No visits booked for today or tomorrow.')+
+      section('Follow up after visit',follow,'No one waiting for a follow-up.');
+    if(noBed.length)html+=section('Token paid, bed not assigned',noBed,'');
+    $('#tab-today').innerHTML=html;
+  }
+  function renderList(){
+    var q=state.q.toLowerCase(),rows=state.data.leads.filter(function(l){return(state.filter==='all'||l.status===state.filter)&&(!q||(l.name+' '+l.phone).toLowerCase().indexOf(q)>-1)});
+    $('#list').innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">No leads here yet.</div>';
+  }
+
+  function renderBeds(){
+    var B=state.data.beds,s=state.data.summary.beds,leads={};state.data.leads.forEach(function(l){leads[l.id]=l});
+    var head='<div class="card" style="margin-bottom:12px"><h2>Bed board</h2>'+(B.length?'<div class="note">'+s.free+' free · '+s.reserved+' reserved · '+s.occupied+' occupied'+(s.freeSoon?' · '+s.freeSoon+' freeing up in the next 30 days':'')+'. The website banner shows the free count automatically.</div>':'<div class="note">Add your rooms and beds once. Then a token or move-in on a lead updates the bed here, and the website shows how many beds are free.</div>')+
+      '<form id="bulkBeds" class="extra" style="align-items:flex-end"><label>Room name<input class="f" name="room" required maxlength="20" placeholder="e.g. R1"></label><label>Beds in room<select name="count">'+[1,2,3,4].map(function(n){return'<option'+(n===2?' selected':'')+'>'+n+'</option>'}).join('')+'</select></label><button class="btn sm fill">Add room</button></form></div>';
+    var body=B.length?'<div class="beds">'+B.map(function(b){
+      var who=b.lead_id&&leads[b.lead_id]?leads[b.lead_id].name:b.resident;
+      return'<div class="bed '+esc(b.status)+'" data-bed="'+esc(b.bed_id)+'"><div class="row"><b>'+esc(b.bed_id)+'</b>'+(b.room?'<span class="pill grey">Room '+esc(b.room)+'</span>':'')+'<span class="when">'+esc(BEDST[b.status]||b.status)+'</span></div>'+
+        '<div class="extra"><label style="flex:1">Status<select data-bed-act="status">'+opts(BEDST,b.status)+'</select></label><label style="flex:1">Resident<input class="f" data-bed-act="resident" maxlength="60" value="'+esc(who)+'" placeholder="Name"></label></div>'+
+        '<div class="extra"><label style="flex:1">'+(b.status==='occupied'?'Leaving on':'Free from')+'<input class="f" type="date" data-bed-act="free_from" value="'+esc(b.free_from)+'"></label><label style="flex:2">Notes<input class="f" data-bed-act="notes" maxlength="200" value="'+esc(b.notes)+'"></label></div>'+
+        '<div style="margin-top:8px;text-align:right"><button class="btn sm ghost" data-bed-remove>Remove bed</button></div></div>'}).join('')+'</div>':'';
+    $('#tab-beds').innerHTML=head+body;
+  }
+
+  function bars(rows){var max=Math.max.apply(null,[1].concat(rows.map(function(r){return r[1]})));return rows.some(function(r){return r[1]})?rows.map(function(r){return'<div class="bar"><span title="'+esc(r[0])+'">'+esc(r[0])+'</span><i style="width:'+Math.max(2,Math.round(r[1]/max*55))+'%"></i><b>'+r[1]+'</b></div>'}).join(''):'<div class="note">No data yet</div>'}
+  function labelled(c,map,noneLabel){return Object.keys(map).map(function(k){return[map[k],c.counts[k]||0]}).concat(c.none?[[noneLabel,c.none]]:[])}
+  function chart(perDay){var max=Math.max.apply(null,[1].concat(perDay.map(function(p){return p.leads}))),w=600,h=120,bw=w/perDay.length;
+    return'<svg viewBox="0 0 '+w+' '+(h+22)+'" width="100%" role="img" aria-label="Leads per day, last 30 days">'+perDay.map(function(p,i){var bh=Math.round(p.leads/max*h);return'<rect x="'+(i*bw+1.5)+'" y="'+(h-bh)+'" width="'+(bw-3)+'" height="'+Math.max(bh,1)+'" rx="2" fill="'+(p.leads?'#1C4F3E':'#E6DDD2')+'"><title>'+p.day+': '+p.leads+'</title></rect>'}).join('')+'<text x="0" y="'+(h+16)+'" font-size="11" fill="#6F655C">'+perDay[0].day.slice(5)+'</text><text x="'+w+'" y="'+(h+16)+'" font-size="11" fill="#6F655C" text-anchor="end">'+perDay[perDay.length-1].day.slice(5)+'</text></svg>'}
+  function renderInsights(){
+    var s=state.data.summary,t=s.totals,r=s.response,f=s.funnel;
+    var stageLabel={contacted:'Contacted',visit_booked:'Visit booked',visited:'Visited',token_paid:'Token paid',moved_in:'Moved in'};
+    var funnel='<table class="tbl"><tr><th>Stage reached</th><th>Leads</th><th>% of all</th></tr><tr><td>Enquired</td><td>'+t.window+'</td><td>100%</td></tr>'+s.reached.map(function(x){return'<tr><td>'+stageLabel[x.stage]+'</td><td>'+x.count+'</td><td>'+(t.window?Math.round(x.count/t.window*100)+'%':'–')+'</td></tr>'}).join('')+'</table><div class="note">Shows where enquiries drop off. Leads from the last 30 days.</div>';
+    var channels=s.byChannel.length?'<table class="tbl"><tr><th>Came via</th><th>Leads</th><th>Visited</th><th>Moved in</th></tr>'+s.byChannel.map(function(c){return'<tr><td>'+esc(CHANNEL[c.channel])+'</td><td>'+c.leads+'</td><td>'+c.visited+'</td><td>'+c.moved_in+(c.rate!=null&&c.moved_in?' ('+c.rate+'%)':'')+'</td></tr>'}).join('')+'</table><div class="note">Which channel brings residents, not just enquiries.</div>':'<div class="note">No data yet</div>';
+    var speed='<div class="bar"><span>Median first call</span><b>'+mins(r.medianMin)+'</b></div><div class="bar"><span>Called within 1 h</span><b>'+(r.withinTargetPct==null?'–':r.withinTargetPct+'%')+'</b></div><div class="bar"><span>Waiting now</span><b>'+r.waiting+'</b></div><div class="bar"><span>Waiting over 24 h</span><b style="color:'+(r.stale?'var(--red)':'inherit')+'">'+r.stale+'</b></div><div class="note">Time from enquiry to the first status change. Students ask several PGs; the first call usually wins.</div>';
+    var form='<div class="bar"><span>Opened the form</span><b>'+f.formViews7+'</b></div><div class="bar"><span>Sent the form</span><b>'+f.leads7+'</b></div><div class="bar"><span>Form conversion</span><b>'+(f.rate7==null?'–':f.rate7+'%')+'</b></div><div class="note">Last 7 days, website only.</div>';
+    $('#tab-insights').innerHTML='<div class="grid"><div class="card wide"><h2>Enquiries per day (30 days)</h2>'+chart(s.perDay)+'</div>'+
+      '<div class="card"><h2>Pipeline</h2>'+funnel+'</div><div class="card"><h2>Where residents come from</h2>'+channels+'</div>'+
+      '<div class="card"><h2>Speed to first call</h2>'+speed+'</div><div class="card"><h2>Why leads were lost</h2>'+bars(labelled(s.lostReasons,LOST,'Reason not set'))+'</div>'+
+      '<div class="card"><h2>College</h2>'+bars(labelled(s.byCollege,COLLEGE,'Not given'))+'</div><div class="card"><h2>Moving in</h2>'+bars(labelled(s.byMoveIn,MOVE,'Not given'))+'</div>'+
+      '<div class="card"><h2>Website form (7 days)</h2>'+form+'</div><div class="card"><h2>Taps on contact buttons (30 days)</h2>'+bars([['WhatsApp',s.cta.whatsapp],['Call',s.cta.call],['Directions',s.cta.map]])+'<div class="note">People who contacted you directly instead of using the form. Anonymous counts only.</div></div>'+
+      '<div class="card wide"><h2>Website pages and sources that bring enquiries</h2>'+bars(s.bySource.map(function(x){return[x[0].charAt(0)==='/'?pageLabel(x[0]):x[0],x[1]]}))+'</div></div>';
+  }
+
+  function update(id,patch){
+    return post('update',Object.assign({id:id},patch)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(res){
+      var i=state.data.leads.findIndex(function(l){return l.id===id});if(i>-1)state.data.leads[i]=res.lead;
+      if(res.bedChanges)return load().then(function(){toast('Saved · bed board updated')});
+      return api('data?days=30').then(function(r){return r.json()}).then(function(d){state.data=d;render();toast('Saved')});
+    }).catch(function(){toast('Could not save. Check your connection.')});
+  }
+
+  // Events
+  document.addEventListener('change',function(e){
+    var el=e.target,leadEl=el.closest('[data-id]');
+    if(leadEl&&el.dataset.act&&el.dataset.act!=='notes'){var p={};p[el.dataset.act]=el.value;update(leadEl.dataset.id,p);return}
+    var bedEl=el.closest('[data-bed]');
+    if(bedEl&&el.dataset.bedAct){
+      var b=state.data.beds.find(function(x){return x.bed_id===bedEl.dataset.bed});if(!b)return;
+      var nb=Object.assign({},b);nb[el.dataset.bedAct]=el.value;if(el.dataset.bedAct==='status'&&el.value==='free'){nb.lead_id='';nb.resident=''}
+      post('bed',nb).then(function(r){if(!r.ok)throw 0;return load()}).then(function(){toast('Bed saved')}).catch(function(){toast('Could not save bed')});
+    }
+  });
+  document.addEventListener('focusout',function(e){var el=e.target,leadEl=el.closest&&el.closest('[data-id]');if(leadEl&&el.dataset.act==='notes'){var l=state.data.leads.find(function(x){return x.id===leadEl.dataset.id});if(l&&l.notes!==el.value)update(l.id,{notes:el.value})}});
+  document.addEventListener('click',function(e){
+    var tab=e.target.closest('[data-tab]');if(tab){state.tab=tab.dataset.tab;document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-selected',String(b===tab))});['today','leads','beds','insights'].forEach(function(k){$('#tab-'+k).hidden=k!==state.tab});return}
+    var chip=e.target.closest('[data-f]');if(chip){state.filter=chip.dataset.f;render();return}
+    var rm=e.target.closest('[data-bed-remove]');if(rm){var id=rm.closest('[data-bed]').dataset.bed;if(confirmRemove(id))post('bed-remove',{bed_id:id}).then(load)}
+  });
+  function confirmRemove(id){return window.confirm('Remove bed '+id+' from the board?')}
+  document.addEventListener('submit',function(e){
+    if(e.target.id==='bulkBeds'){e.preventDefault();var fd=new FormData(e.target),room=String(fd.get('room')).trim().toUpperCase(),n=Number(fd.get('count'));if(!room)return;
+      var existing={};state.data.beds.forEach(function(b){existing[b.bed_id]=1});var ids=[];
+      for(var i=0;i<n;i++){var id=room+'-'+String.fromCharCode(65+i);if(!existing[id])ids.push(id)}
+      // One at a time: each save rewrites a sheet row, so parallel saves could race.
+      ids.reduce(function(chain,id){return chain.then(function(){return post('bed',{bed_id:id,room:room,status:'free'})})},Promise.resolve())
+        .then(load).then(function(){toast(ids.length?ids.length+' bed'+(ids.length===1?'':'s')+' added':'Those beds already exist')});}
+  });
+  $('#q').addEventListener('input',function(e){state.q=e.target.value;renderList()});
+  $('#refresh').addEventListener('click',function(){load().then(function(){toast('Updated')})});
+  $('#logout').addEventListener('click',function(){api('logout',{method:'POST'}).then(function(){show(false)})});
+  $('#loginForm').addEventListener('submit',function(e){e.preventDefault();$('#loginErr').textContent='';
+    post('login',{password:$('#pw').value,remember:$('#remember').checked}).then(function(r){if(r.ok){$('#pw').value='';return load()}$('#loginErr').textContent=r.status===429?'Too many tries. Wait 15 minutes.':r.status===503?'The dashboard is not set up yet.':'Wrong password.'})});
+  // Add lead
+  $('#a-channel').innerHTML=opts({whatsapp:CHANNEL.whatsapp,call:CHANNEL.call,walk_in:CHANNEL.walk_in,referral:CHANNEL.referral,listing:CHANNEL.listing,other:CHANNEL.other},'whatsapp');
+  $('#a-college').innerHTML=opts(COLLEGE,'','Not known');$('#a-move').innerHTML=opts(MOVE,'','Not known');
+  $('#addBtn').addEventListener('click',function(){$('#addForm').reset();$('#addErr').textContent='';$('#addDlg').showModal();$('#a-name').focus()});
+  $('#addForm').addEventListener('submit',function(e){
+    if(e.submitter&&e.submitter.value==='cancel')return;e.preventDefault();
+    var body=Object.fromEntries(new FormData(e.target));
+    post('lead',body).then(function(r){return r.json().then(function(j){return{r:r,j:j}})}).then(function(x){
+      if(!x.r.ok){$('#addErr').textContent=x.j.fields?Object.values(x.j.fields).join(' '):'Could not save.';return}
+      $('#addDlg').close();toast(x.j.duplicate?'Already in your list (enquired this week)':'Lead added');return load();
+    });
+  });
+  load();
+})();
+</script>
+</body>
+</html>

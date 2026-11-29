@@ -9,6 +9,7 @@ function openModal(tabId) {
   document.body.style.overflow = 'hidden';
   if (tabId) switchTab(tabId);
   // Funnel: opens vs submits shows how many people abandon the form.
+  if (window.jpFirstParty) window.jpFirstParty('form_view', tabId || 'availability');
   if (typeof gtag !== 'undefined') gtag('event', 'form_open', { form_type: tabId || 'availability', page: location.pathname });
 }
 function closeModal() {
@@ -89,7 +90,7 @@ async function submitForm(formId, successId, formType) {
       const response = await fetch('/.netlify/functions/submit-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, ...utms, phone: cleanPhone, form_type: formType, tenant: 'jyoti-pg' })
+        body: JSON.stringify({ ...data, ...utms, phone: cleanPhone, form_type: formType, tenant: 'jyoti-pg', page: location.pathname, device: window.innerWidth < 768 ? 'mobile' : window.innerWidth < 1024 ? 'tablet' : 'desktop' })
       });
 
       submitBtn.disabled = false;
