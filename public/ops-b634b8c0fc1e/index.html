@@ -43,6 +43,9 @@ select,textarea,input.f{border:1.5px solid var(--line);border-radius:10px;paddin
 dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 24px)}dialog::backdrop{background:rgba(30,20,10,.45)}
 .dlg{padding:18px}.dlg h2{margin:0 0 12px;font-size:18px;color:var(--green)}.dlg label{display:block;font-size:13px;color:var(--grey);margin:10px 0 4px}.dlg input,.dlg select,.dlg textarea{width:100%}
 .err{color:var(--red);min-height:20px;font-size:13.5px}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;z-index:20}
+.docs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.docs a{display:block;text-align:center;font-size:12px;color:var(--grey);text-decoration:none}.docs img{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;margin-bottom:2px;background:#F0EBE4}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13.5px;margin:6px 0}.kv dt{color:var(--grey)}.kv dd{margin:0}
+.tabs .badge{background:var(--amber);color:#fff;border-radius:999px;padding:0 7px;font-size:12px;margin-left:4px}.qr{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.qr img{width:120px;height:120px;border:1px solid var(--line);border-radius:10px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -59,11 +62,13 @@ dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 2
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="today">Today</button>
       <button role="tab" aria-selected="false" data-tab="leads">All leads</button>
+      <button role="tab" aria-selected="false" data-tab="enroll">Enrollments<span class="badge" id="enrollBadge" hidden></span></button>
       <button role="tab" aria-selected="false" data-tab="beds">Beds</button>
       <button role="tab" aria-selected="false" data-tab="insights">Insights</button>
     </div>
     <section id="tab-today"></section>
     <section id="tab-leads" hidden><input class="search" id="q" type="search" placeholder="Search name or number"><div class="chips" id="chips"></div><div id="list"></div></section>
+    <section id="tab-enroll" hidden></section>
     <section id="tab-beds" hidden></section>
     <section id="tab-insights" hidden></section>
   </main>
@@ -92,6 +97,10 @@ dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 2
   var LOST={price:'Rent too high',no_food:'Wanted food included',sharing:'Wanted different sharing',distance:'Too far',chose_other:'Chose another PG',parents:'Parents said no',no_answer:'Not answering',other:'Other'};
   var BEDST={free:'Free',reserved:'Reserved',occupied:'Occupied'};
   var MAPS='https://www.google.com/maps/dir/?api=1&destination=19.864283,75.332836';
+  var ENROLL_URL='https://jyotipg.netlify.app/enroll/';
+  var RELATION={mother:'Mother',father:'Father',guardian:'Guardian',other:'Other'};
+  var DOCS={aadhaar:'Masked Aadhaar',college_id:'College ID',photo:'Photo'};
+  var ENST={pending:'Waiting for you',approved:'Approved',rejected:'Rejected'};
   var CALL_TARGET=60,STALE_H=24,FOLLOW_H=24;
   var state={data:null,tab:'today',filter:'all',q:''};
   var $=function(s){return document.querySelector(s)};
@@ -114,7 +123,7 @@ dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 2
     switch(l.status){
       case'visit_booked':return'Namaste '+n+', confirming your visit to Jyoti Girls PG'+(l.visit_at?' on '+visitLabel(l.visit_at):'')+'. Directions: '+MAPS+' . Please WhatsApp us if the time changes.';
       case'visited':return'Namaste '+n+', thank you for visiting Jyoti Girls PG. Do you or your parents have any questions? Paying the token confirms your bed.';
-      case'token_paid':return'Namaste '+n+', your bed at Jyoti Girls PG is confirmed. Please share your move-in date and we will keep the room ready.';
+      case'token_paid':return'Namaste '+n+', your bed at Jyoti Girls PG is confirmed. Please fill the enrollment form before moving in (keep your masked Aadhaar and college ID ready): '+ENROLL_URL+'?ref='+l.id+' . Thank you!';
       case'moved_in':return'Namaste '+n+', we hope you are settling in well at Jyoti Girls PG. If you are happy with your stay, a Google review would really help other students find us. Thank you!';
       case'lost':return'Namaste '+n+', this is Jyoti Girls PG, Osmanpura. A bed is opening up soon, in case you are still looking.';
       default:return'Namaste '+n+', this is Jyoti Girls PG, Osmanpura. Thank you for your enquiry. Twin sharing is ₹5,000 per bed/month (food not included). When would you like to come and see the room?';
@@ -129,7 +138,8 @@ dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 2
     $('#kpis').innerHTML=kpi('Call now',s.response.waiting,s.response.overdue>0?'warn':'')+kpi('New today',s.totals.today)+kpi('Visits coming up',s.totals.visitsUpcoming)+kpi('Moved in (30 days)',s.totals.movedIn)+kpi('Beds free',s.beds.total?s.beds.free+' / '+s.beds.total:'Set up');
     var counts={all:d.leads.length};Object.keys(STATUS).forEach(function(k){counts[k]=s.byStatus[k]||0});
     $('#chips').innerHTML=['all'].concat(Object.keys(STATUS)).map(function(k){return'<button class="chip" data-f="'+k+'" aria-pressed="'+(state.filter===k)+'">'+(k==='all'?'All':STATUS[k])+' '+counts[k]+'</button>'}).join('');
-    renderToday();renderList();renderBeds();renderInsights();
+    var pend=(d.enrollments||[]).filter(function(x){return x.status==='pending'}).length;$('#enrollBadge').textContent=pend;$('#enrollBadge').hidden=!pend;
+    renderToday();renderList();renderEnroll();renderBeds();renderInsights();
   }
 
   function bedOptions(l){
@@ -172,6 +182,42 @@ dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 2
     var q=state.q.toLowerCase(),rows=state.data.leads.filter(function(l){return(state.filter==='all'||l.status===state.filter)&&(!q||(l.name+' '+l.phone).toLowerCase().indexOf(q)>-1)});
     $('#list').innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">No leads here yet.</div>';
   }
+
+  function ddmmyyyy(v){if(!v)return'';var p=String(v).slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:v}
+  function ageOf(dob){if(!dob)return'';var a=dob.split('-').map(Number),t=istDay(new Date()).split('-').map(Number);return t[0]-a[0]-((t[1]<a[1]||(t[1]===a[1]&&t[2]<a[2]))?1:0)}
+  function enrollCard(e){
+    var age=ageOf(e.dob),b='<span class="pill '+(e.status==='pending'?'amber':e.status==='approved'?'':'grey')+'">'+esc(ENST[e.status]||e.status)+'</span>';
+    if(e.minor==='yes')b+='<span class="pill red">Under 18</span>';
+    if(e.college)b+='<span class="pill">'+esc(COLLEGE[e.college]||e.college)+'</span>';
+    var docs=String(e.docs||'').split(',').filter(Boolean);
+    var docHtml=docs.length?'<div class="docs">'+docs.map(function(k){var u='/api/admin/enroll-doc?id='+encodeURIComponent(e.id)+'&kind='+k;return'<a href="'+u+'" target="_blank" rel="noopener"><img src="'+u+'" alt="'+esc(DOCS[k])+'" loading="lazy">'+esc(DOCS[k])+'</a>'}).join('')+'</div>':'<div class="note">No document photos stored'+(e.status!=='pending'?' (deleted)':'')+'.</div>';
+    var kv='<dl class="kv"><dt>Age</dt><dd>'+esc(age)+' (born '+esc(ddmmyyyy(e.dob))+')</dd><dt>Course</dt><dd>'+esc(e.course)+'</dd><dt>Moving in</dt><dd>'+esc(ddmmyyyy(e.move_in_date))+'</dd><dt>Aadhaar</dt><dd>XXXX XXXX '+esc(e.aadhaar_last4)+'</dd><dt>Address</dt><dd>'+esc(e.address)+'</dd>'+(e.email?'<dt>Email</dt><dd>'+esc(e.email)+'</dd>':'')+
+      '<dt>'+esc(RELATION[e.parent_relation]||'Parent')+'</dt><dd>'+esc(e.parent_name)+' · <a href="tel:+91'+esc(e.parent_phone)+'">+91 '+esc(e.parent_phone)+'</a></dd>'+
+      (e.status==='approved'?'<dt>Bed</dt><dd>'+esc(e.bed_id)+' · rent ₹'+esc(e.rent)+' · deposit ₹'+esc(e.deposit)+' · due on day '+esc(e.rent_due_day)+'</dd>':'')+(e.notes?'<dt>Notes</dt><dd>'+esc(e.notes)+'</dd>':'')+'</dl>';
+    var act='';
+    if(e.status==='pending'){
+      var lead=state.data.leads.find(function(l){return l.id===e.lead_id});
+      var beds=state.data.beds.filter(function(x){return x.status==='free'||(lead&&x.lead_id===lead.id)});
+      var day=Number(String(e.move_in_date||'').slice(8,10))||1;
+      act='<form class="extra" data-approve="'+esc(e.id)+'" style="align-items:flex-end;border-top:1px solid var(--line);padding-top:10px">'+
+        '<label>Bed<select name="bed_id" required><option value="">'+(state.data.beds.length?'Choose bed':'Add beds first')+'</option>'+beds.map(function(x){return'<option value="'+esc(x.bed_id)+'"'+(lead&&x.bed_id===lead.bed_id?' selected':'')+'>'+esc(x.bed_id)+(x.status!=='free'?' (held)':'')+'</option>'}).join('')+'</select></label>'+
+        '<label>Rent ₹<input class="f" name="rent" inputmode="numeric" value="5000" style="width:90px"></label><label>Deposit ₹<input class="f" name="deposit" inputmode="numeric" value="5000" style="width:90px"></label>'+
+        '<label>Rent due day<input class="f" name="rent_due_day" type="number" min="1" max="31" value="'+day+'" style="width:80px"></label>'+
+        (e.minor==='yes'?'<label style="flex-direction:row;align-items:center;gap:6px;color:var(--red);font-weight:600"><input type="checkbox" name="parent_consent_confirmed"> I called the parent and they agreed</label>':'')+
+        '<button class="btn sm fill">Approve</button><button type="button" class="btn sm ghost" data-reject="'+esc(e.id)+'">Reject</button></form><div class="note">Check the Aadhaar photo shows only the last 4 digits. Approving marks the bed occupied and the lead "Moved in".</div>';
+    }else if(docs.length){act='<div style="text-align:right;margin-top:6px"><button class="btn sm ghost" data-purge="'+esc(e.id)+'">Resident left: delete photos</button></div>'}
+    return'<div class="lead" data-enroll="'+esc(e.id)+'"><div class="row"><span class="name">'+esc(e.name)+'</span>'+b+'<span class="when">'+ago(e.created_at)+'</span></div><div class="phone">+91 '+esc(e.phone)+'</div>'+
+      '<div class="actions"><a class="btn fill sm" href="tel:+91'+esc(e.phone)+'">Call</a><a class="btn sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/91'+esc(e.phone)+'?text='+encodeURIComponent('Namaste '+first(e.name)+', this is Jyoti Girls PG. We received your enrollment form'+(e.status==='approved'?' and your bed '+e.bed_id+' is ready. Rent ₹'+e.rent+' is due on day '+e.rent_due_day+' of every month. Welcome!':'. We will confirm shortly.'))+'">WhatsApp</a></div>'+kv+docHtml+act+'</div>';
+  }
+  function renderEnroll(){
+    var d=state.data,E=d.enrollments||[];
+    var head='<div class="card" style="margin-bottom:12px"><h2>Enrollment link</h2><div class="qr"><img src="/enroll-qr.png" alt="QR code for the enrollment form"><div><div class="note">Residents scan this or open the link to fill the joining form. Leads at "Token paid" get it automatically in their WhatsApp message.</div><p style="margin:8px 0;word-break:break-all"><b>'+ENROLL_URL+'</b></p><div class="actions"><button class="btn sm" data-copy-enroll>Copy link</button><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Jyoti Girls PG enrollment form: '+ENROLL_URL)+'">Share on WhatsApp</a></div></div></div></div>';
+    if(!d.enrollmentsReady)head+='<div class="empty" style="margin-bottom:12px;border-color:#e5a29d;color:var(--red)">The Google Sheet script needs the Enrollments update before forms can be saved. See the setup note.</div>';
+    var pend=E.filter(function(e){return e.status==='pending'}),done=E.filter(function(e){return e.status!=='pending'});
+    $('#tab-enroll').innerHTML=head+'<div class="sec"><h2>Waiting for you <span class="n">'+pend.length+'</span></h2>'+(pend.length?pend.map(enrollCard).join(''):'<div class="empty">No forms waiting.</div>')+'</div>'+
+      (done.length?'<div class="sec"><h2>Approved and rejected <span class="n">'+done.length+'</span></h2>'+done.map(enrollCard).join('')+'</div>':'');
+  }
+  function enrollPost(path,body,okMsg){return post(path,body).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){toast(j.message||'Could not save');return}toast(okMsg);return load()})}).catch(function(){toast('Could not save. Check your connection.')})}
 
   function renderBeds(){
     var B=state.data.beds,s=state.data.summary.beds,leads={};state.data.leads.forEach(function(l){leads[l.id]=l});
@@ -226,12 +272,17 @@ dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 2
   });
   document.addEventListener('focusout',function(e){var el=e.target,leadEl=el.closest&&el.closest('[data-id]');if(leadEl&&el.dataset.act==='notes'){var l=state.data.leads.find(function(x){return x.id===leadEl.dataset.id});if(l&&l.notes!==el.value)update(l.id,{notes:el.value})}});
   document.addEventListener('click',function(e){
-    var tab=e.target.closest('[data-tab]');if(tab){state.tab=tab.dataset.tab;document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-selected',String(b===tab))});['today','leads','beds','insights'].forEach(function(k){$('#tab-'+k).hidden=k!==state.tab});return}
+    var tab=e.target.closest('[data-tab]');if(tab){state.tab=tab.dataset.tab;document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-selected',String(b===tab))});['today','leads','enroll','beds','insights'].forEach(function(k){$('#tab-'+k).hidden=k!==state.tab});return}
     var chip=e.target.closest('[data-f]');if(chip){state.filter=chip.dataset.f;render();return}
+    var rj=e.target.closest('[data-reject]');if(rj){var why=window.prompt('Reject this enrollment? The photos will be deleted. Reason (optional):','');if(why!==null)enrollPost('enroll-review',{id:rj.dataset.reject,action:'reject',notes:why},'Rejected · photos deleted');return}
+    var pg=e.target.closest('[data-purge]');if(pg){if(window.confirm('Delete the document photos for this resident? The record stays.'))enrollPost('enroll-purge',{id:pg.dataset.purge},'Photos deleted');return}
+    if(e.target.closest('[data-copy-enroll]')){(navigator.clipboard?navigator.clipboard.writeText(ENROLL_URL):Promise.reject()).then(function(){toast('Link copied')}).catch(function(){window.prompt('Copy this link:',ENROLL_URL)});return}
     var rm=e.target.closest('[data-bed-remove]');if(rm){var id=rm.closest('[data-bed]').dataset.bed;if(confirmRemove(id))post('bed-remove',{bed_id:id}).then(load)}
   });
   function confirmRemove(id){return window.confirm('Remove bed '+id+' from the board?')}
   document.addEventListener('submit',function(e){
+    if(e.target.dataset.approve){e.preventDefault();var f=new FormData(e.target),cb=e.target.querySelector('[name=parent_consent_confirmed]');
+      enrollPost('enroll-review',{id:e.target.dataset.approve,action:'approve',bed_id:f.get('bed_id'),rent:f.get('rent'),deposit:f.get('deposit'),rent_due_day:Number(f.get('rent_due_day')),parent_consent_confirmed:cb?cb.checked:false},'Approved · bed '+f.get('bed_id')+' occupied');return}
     if(e.target.id==='bulkBeds'){e.preventDefault();var fd=new FormData(e.target),room=String(fd.get('room')).trim().toUpperCase(),n=Number(fd.get('count'));if(!room)return;
       var existing={};state.data.beds.forEach(function(b){existing[b.bed_id]=1});var ids=[];
       for(var i=0;i<n;i++){var id=room+'-'+String.fromCharCode(65+i);if(!existing[id])ids.push(id)}

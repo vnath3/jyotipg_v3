@@ -6,6 +6,7 @@ export interface Props {
   ogImage?: string;
   schema?: string;
   noindex?: boolean;
+  hideSticky?: boolean;
 }
 const {
   title,
@@ -14,6 +15,7 @@ const {
   ogImage = '/images/Jyoti_PG_Hero.jpg',
   schema,
   noindex = false,
+  hideSticky = false,
 } = Astro.props;
 ---
 <!DOCTYPE html>
@@ -110,6 +112,7 @@ const {
     </div>
   </footer>
 
+  {!hideSticky && (
   <div class="sticky-wa" id="stickyWa">
     <p id="stickyWaText">Limited beds · Book your visit today</p>
     <div style="display:flex;align-items:center;gap:10px;">
@@ -117,6 +120,7 @@ const {
       <button class="sticky-wa-dismiss" id="dismissWa" aria-label="Dismiss">×</button>
     </div>
   </div>
+  )}
 
   <!-- Lead Modal -->
   <div class="modal-overlay" id="leadModal">

@@ -4,13 +4,15 @@ import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { handleEvent, handleAdmin, handleAvailability } from '../lib/leads/handlers.mjs';
+import { handleEvent, handleAdmin, handleAvailability, handleEnroll } from '../lib/leads/handlers.mjs';
+import { getDocStore } from '../lib/leads/docs.mjs';
 import { getStore } from '../lib/leads/runtime.mjs';
 import { handler as submitLead } from '../netlify/functions/submit-lead.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const port = Number(process.env.PORT || 8888);
 const store = getStore();
+const docs = await getDocStore();
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.xml': 'application/xml', '.txt': 'text/plain' };
 
 async function send(res, response) {
@@ -30,8 +32,8 @@ http.createServer(async (req, res) => {
     }
     if (url.pathname.startsWith('/api/')) {
       const request = new Request(url, { method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : raw });
-      const h = url.pathname.startsWith('/api/admin') ? handleAdmin : url.pathname === '/api/event' ? handleEvent : url.pathname === '/api/availability' ? handleAvailability : null;
-      return send(res, h ? await h(request, { store }) : new Response('Not found', { status: 404 }));
+      const h = url.pathname.startsWith('/api/admin') ? handleAdmin : url.pathname === '/api/event' ? handleEvent : url.pathname === '/api/availability' ? handleAvailability : url.pathname === '/api/enroll' ? handleEnroll : null;
+      return send(res, h ? await h(request, { store, docs }) : new Response('Not found', { status: 404 }));
     }
     let file = path.join(root, decodeURIComponent(url.pathname));
     if (!file.startsWith(root)) { res.writeHead(403); res.end(); return; }
