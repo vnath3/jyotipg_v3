@@ -3,14 +3,14 @@ import Layout from '../layouts/Layout.astro';
 ---
 <Layout
   title="Jyoti Girls PG | Safe Stay Near Deogiri College, Osmanpura"
-  description="Safe, homely girls PG near Deogiri College and DIEMS in Osmanpura, Chhatrapati Sambhajinagar. Twin sharing only, ₹5,000 per bed/month. 24x7 female staff. WhatsApp to book."
+  description="Family-run girls PG near Deogiri College and DIEMS in Osmanpura, Chhatrapati Sambhajinagar. Twin sharing only, ₹5,000 per bed/month. The owner's family lives on site. WhatsApp to book."
   canonical="https://jyotipg.netlify.app/"
   schema={`<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
   "name": "Jyoti Girls PG",
-  "description": "Safe, homely girls PG near Deogiri College and DIEMS in Osmanpura, Chhatrapati Sambhajinagar. Twin sharing only, ₹5,000 per bed per month. 24x7 female staff.",
+  "description": "Family-run girls PG near Deogiri College and DIEMS in Osmanpura, Chhatrapati Sambhajinagar. Twin sharing only, ₹5,000 per bed per month. The owner's family lives on the premises.",
   "url": "https://jyotipg.netlify.app",
   "telephone": "+919922333305",
   "priceRange": "₹5000",
@@ -29,11 +29,26 @@ import Layout from '../layouts/Layout.astro';
     "longitude": 75.332836
   },
   "amenityFeature": [
-    {"@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "Power Backup", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "CCTV", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "Female Staff Only", "value": true},
-    {"@type": "LocationFeatureSpecification", "name": "Laundry Service", "value": true}
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Power backup",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "CCTV",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "RO drinking water",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Study table in every room",
+      "value": true
+    }
   ],
   "audience": {
     "@type": "Audience",
@@ -54,39 +69,39 @@ import Layout from '../layouts/Layout.astro';
       "name": "What room types and tariffs are available?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We offer twin sharing only — 1 room, 2 beds — at ₹5,000 per bed per month. Meals are not included."
+        "text": "We offer twin sharing only — 1 room, 2 beds — at ₹5,000 per bed per month. Every resident has just one roommate. Meals are not included."
       }
     },
     {
       "@type": "Question",
-      "name": "Is the mess food included in the monthly rent?",
+      "name": "Is food included in the rent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Cafe Aveen's nearby and home tiffin delivery are available for food."
+        "text": "No. Rent covers the room only. Several good cafés, a thali restaurant and home-style tiffin services are within a few minutes' walk — see our food guide for the list."
       }
     },
     {
       "@type": "Question",
-      "name": "How secure is the property?",
+      "name": "How safe is the PG?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The building has CCTV in common areas, 24x7 female staff, and strict visitor policies. Parents are informed instantly about any late-night movement."
+        "text": "Jyoti Girls PG is part of our family bungalow. The owner's mother, who is 65, lives here and looks after the girls like a guardian, and the owner's family stays in the same house. CCTV cameras are installed at the property."
       }
     },
     {
       "@type": "Question",
-      "name": "What is the curfew time?",
+      "name": "Is there a curfew?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Residents return by 9:00 PM weekdays and 9:30 PM weekends. Parents are notified of any unplanned late arrivals."
+        "text": "There is no fixed curfew time. The owner's family lives in the same house, so the PG is a family home rather than an unsupervised building."
       }
     },
     {
       "@type": "Question",
-      "name": "How far is Jyoti Girls PG from Chhatrapati Sambhajinagar railway station?",
+      "name": "Is there Wi-Fi?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Approximately 3.5 km from Chhatrapati Sambhajinagar railway station — around 10–12 minutes by auto rickshaw."
+        "text": "Not at the moment. Residents use their own mobile data."
       }
     },
     {
@@ -94,15 +109,47 @@ import Layout from '../layouts/Layout.astro';
       "name": "What is included in the monthly rent?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Bed, personal wardrobe, 24x7 power backup, high-speed Wi-Fi, daily housekeeping, RO drinking water, and 24x7 warden supervision. Meals not included."
+        "text": "Your own bed, wardrobe and study table, power backup, RO drinking water, and weekly cleaning of rooms and washrooms by our staff. Meals are not included."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I confirm admission and reserve a bed?",
+      "name": "Can parents visit?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "WhatsApp or call to check availability, schedule a visit, pay ₹500 token advance to hold the bed, then complete admission formalities before moving in."
+        "text": "Yes, anytime. Just give us a call before you come."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a security deposit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, one month's rent, paid at admission. Please give at least 30 days' notice before leaving; the deposit can be adjusted against your last month's rent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I reserve a bed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WhatsApp or call us to check availability, visit to see the room, pay a token amount to hold the bed, then pay the first month's rent and deposit when you move in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How far is the PG from the railway station?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 3.5 km from Chhatrapati Sambhajinagar railway station — around 10–12 minutes by auto rickshaw."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is a PG different from a hostel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hostels usually have dormitories and bunk beds. Jyoti Girls PG is a family home: two girls per room, proper single beds, and the owner's family living in the same house."
       }
     }
   ]
@@ -123,9 +170,9 @@ import Layout from '../layouts/Layout.astro';
             <button class="btn-outline" data-modal="visit">Schedule a tour</button>
           </div>
           <div class="hero-badges">
-            <span class="badge badge-teal">24x7 female staff</span>
+            <span class="badge badge-teal">Family home · owner's mother lives here</span>
             <span class="badge badge-teal">0.8 km to Deogiri College</span>
-            <span class="badge badge-amber">No bunk beds · proper rooms</span>
+            <span class="badge badge-amber">2 girls per room · no bunk beds</span>
           </div>
         </div>
         <div class="hero-image">
@@ -142,9 +189,9 @@ import Layout from '../layouts/Layout.astro';
       <h2 class="section-heading">Safety, comfort, and proximity — without compromise</h2>
       <div class="highlights-grid">
         <div class="card highlight-card">
-          <div class="highlight-icon">🔒</div>
-          <h3>Secure &amp; supervised</h3>
-          <p>24x7 warden, CCTV in common areas, strict visitor log — peace of mind for parents back home.</p>
+          <div class="highlight-icon">🏡</div>
+          <h3>A family home, not a hostel</h3>
+          <p>The PG is part of our family bungalow. The owner's mother, 65, lives here and looks after the girls like a guardian, and the family stays in the same house.</p>
         </div>
         <div class="card highlight-card">
           <div class="highlight-icon">📍</div>
@@ -154,12 +201,12 @@ import Layout from '../layouts/Layout.astro';
         <div class="card highlight-card">
           <div class="highlight-icon">🛏️</div>
           <h3>No bunk beds — ever</h3>
-          <p>Proper single beds, personal wardrobe, and study desk in every room. Twin sharing only — just one roommate, every room.</p>
+          <p>Your own bed, wardrobe and study table. Twin sharing only — just one roommate in every room.</p>
         </div>
         <div class="card highlight-card">
-          <div class="highlight-icon">📶</div>
-          <h3>Wi-Fi + power backup</h3>
-          <p>High-speed internet and 24x7 power backup — no interruptions during exam season or lab submissions.</p>
+          <div class="highlight-icon">⚡</div>
+          <h3>Power backup &amp; RO water</h3>
+          <p>Power backup during cuts, RO drinking water, CCTV cameras, and rooms and washrooms cleaned weekly by our staff.</p>
         </div>
       </div>
     </div>
@@ -177,16 +224,16 @@ import Layout from '../layouts/Layout.astro';
           <div class="pricing-period">per bed, per month</div>
           <p class="pricing-desc">1 room · 2 beds · more privacy</p>
           <ul class="pricing-features">
-            <li>More personal space</li>
-            <li>Only one roommate — ever</li>
-            <li>Quieter environment</li>
-            <li>Airy rooms with large windows</li>
-            <li>All amenities included</li>
+            <li>Only one roommate</li>
+            <li>Own bed, wardrobe &amp; study table</li>
+            <li>Power backup &amp; RO water</li>
+            <li>Weekly cleaning by our staff</li>
+            <li>Deposit: one month's rent</li>
           </ul>
           <button class="btn-primary" data-modal="availability" style="width:100%;">Check availability</button>
         </div>
       </div>
-      <p class="pricing-note">Prices exclude meals. Nearby tiffin service available. Academic year plans on request.</p>
+      <p class="pricing-note">Prices exclude meals. Good cafés and tiffin services are a few minutes' walk away.</p>
       <p style="text-align:center; margin-top:12px; font-size:0.85rem;">
         <a href="/affordable-pricing" style="color:var(--color-primary); text-decoration:underline;">
           View full pricing details →
@@ -202,7 +249,7 @@ import Layout from '../layouts/Layout.astro';
       <h2 class="section-heading">Take a look around</h2>
       <div class="gallery-grid">
         <img src="/images/Jyoti_PG_Room_1.jpg" alt="Twin sharing room at Jyoti Girls PG — proper beds and personal wardrobes, girls PG Osmanpura" loading="lazy" />
-        <img src="/images/Jyoti_PG_Room_2.jpg" alt="Well-lit room interior at Jyoti Girls PG — cross-ventilated rooms near Deogiri College" loading="lazy" />
+        <img src="/images/Jyoti_PG_Room_2.jpg" alt="Room interior at Jyoti Girls PG near Deogiri College" loading="lazy" />
         <img src="/images/Jyoti_PG_Passage.jpg" alt="CCTV-monitored passageway at Jyoti Girls PG — secure girls hostel Osmanpura Sambhajinagar" loading="lazy" />
         <img src="/images/Jyoti_PG_Basin.jpg" alt="Clean wash basin area at Jyoti Girls PG — hygienic girls PG near Deogiri College" loading="lazy" />
         <img src="/images/Jyoti_PG_NightView.jpg" alt="Jyoti Girls PG well-lit at night — safe girls PG accommodation Osmanpura" loading="lazy" />
@@ -216,11 +263,11 @@ import Layout from '../layouts/Layout.astro';
     <div class="container">
       <div class="stats-grid">
         <div class="card stat-card">
-          <span class="stat-number">10+</span>
-          <span class="stat-label">Comfortable beds</span>
+          <span class="stat-number">2</span>
+          <span class="stat-label">Girls per room, no crowding</span>
         </div>
         <div class="card stat-card">
-          <span class="stat-number">3+</span>
+          <span class="stat-number">3</span>
           <span class="stat-label">Years serving students</span>
         </div>
         <div class="card stat-card">
@@ -228,8 +275,8 @@ import Layout from '../layouts/Layout.astro';
           <span class="stat-label">From Deogiri College</span>
         </div>
         <div class="card stat-card">
-          <span class="stat-number">100%</span>
-          <span class="stat-label">Verified female staff</span>
+          <span class="stat-number">Family</span>
+          <span class="stat-label">Lives in the same house</span>
         </div>
       </div>
       <p style="margin-top:20px; font-size:0.9rem;">
@@ -250,19 +297,13 @@ import Layout from '../layouts/Layout.astro';
           <div class="testimonial-stars">★★★★★</div>
           <p class="testimonial-quote">"Jyoti PG made the transition from home effortless. The lady owner genuinely cares."</p>
           <div class="testimonial-author">Priya Sharma</div>
-          <div class="testimonial-role">NEET Aspirant</div>
+          <div class="testimonial-role">Resident</div>
         </div>
         <div class="card testimonial-card">
           <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-quote">"The silent hours helped me stay focused for my CA exams. Reliable Wi-Fi and backup power were a huge plus."</p>
-          <div class="testimonial-author">Ananya Kulkarni</div>
-          <div class="testimonial-role">CA Intermediate Student</div>
-        </div>
-        <div class="card testimonial-card">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-quote">"As a parent, the homely environment put our minds at ease. The staff keeps us updated every week about routines and progress."</p>
-          <div class="testimonial-author">Mrs. Deshpande</div>
-          <div class="testimonial-role">Parent</div>
+          <p class="testimonial-quote">"When I fell ill, the caretaker accompanied me to the doctor within minutes."</p>
+          <div class="testimonial-author">Trisha M.</div>
+          <div class="testimonial-role">Resident</div>
         </div>
       </div>
     </div>
@@ -280,61 +321,43 @@ import Layout from '../layouts/Layout.astro';
             <span class="faq-chevron">▼</span>
           </button>
           <div class="faq-answer">
-            <p>We offer twin sharing only — 1 room, 2 beds — at ₹5,000 per bed per month, so you always get more privacy and a quieter environment, never a crowded room. This excludes meals. Cafe Aveen's nearby and home tiffin delivery are available for food.</p>
+            <p>We offer twin sharing only — 1 room, 2 beds — at ₹5,000 per bed per month. Every resident has just one roommate. Meals are not included.</p>
           </div>
         </div>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            Is the mess food included in the monthly rent?
+            Is food included in the rent?
             <span class="faq-chevron">▼</span>
           </button>
           <div class="faq-answer">
-            <p>No. We have a separate cafe nearby named "Cafe Aveen's". Along with home-delivered tiffins we also serve various food items such as Maggi, Omelette, Biryani, and more.</p>
+            <p>No. Rent covers the room only. Several good cafés, a thali restaurant and home-style tiffin services are within a few minutes' walk — see our <a href="/meals-and-facilities">food guide</a> for the list.</p>
           </div>
         </div>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            How secure is the property?
+            How safe is the PG?
             <span class="faq-chevron">▼</span>
           </button>
           <div class="faq-answer">
-            <p>The building is a private gated property with CCTV coverage in common areas, 24x7 female staff, and strict visitor policies. Parents are informed instantly about any late-night movement.</p>
+            <p>Jyoti Girls PG is part of our family bungalow. The owner's mother, who is 65, lives here and looks after the girls like a guardian, and the owner's family stays in the same house. CCTV cameras are installed at the property.</p>
           </div>
         </div>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            How do I reserve a bed?
+            Is there a curfew?
             <span class="faq-chevron">▼</span>
           </button>
           <div class="faq-answer">
-            <p>Submit the enquiry form or contact us on call or WhatsApp. We will confirm the availability, followed by a token advance to confirm the booking.</p>
+            <p>There is no fixed curfew time. The owner's family lives in the same house, so the PG is a family home rather than an unsupervised building.</p>
           </div>
         </div>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            Can parents visit their ward?
+            Is there Wi-Fi?
             <span class="faq-chevron">▼</span>
           </button>
           <div class="faq-answer">
-            <p>Parents are welcome during visiting hours every weekend.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            What is the curfew time?
-            <span class="faq-chevron">▼</span>
-          </button>
-          <div class="faq-answer">
-            <p>Residents are expected to return by 9:00 PM on weekdays and 9:30 PM on weekends. Late entry requires prior intimation to the warden. Parents are notified of any unplanned late arrivals. This policy ensures safety and is strictly followed.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            How far is Jyoti Girls PG from Chhatrapati Sambhajinagar railway station?
-            <span class="faq-chevron">▼</span>
-          </button>
-          <div class="faq-answer">
-            <p>Jyoti Girls PG is approximately 3.5 km from Chhatrapati Sambhajinagar railway station — around 10–12 minutes by auto rickshaw. The PG is easily accessible from the station on arrival day. We can arrange pickup assistance on request.</p>
+            <p>Not at the moment. Residents use their own mobile data.</p>
           </div>
         </div>
         <div class="faq-item">
@@ -343,43 +366,52 @@ import Layout from '../layouts/Layout.astro';
             <span class="faq-chevron">▼</span>
           </button>
           <div class="faq-answer">
-            <p>The monthly rent covers your bed, personal wardrobe storage, 24x7 power backup, high-speed Wi-Fi, daily housekeeping of rooms and common areas, RO drinking water, and 24x7 warden supervision. Meals are not included — affordable tiffin and food options are available nearby.</p>
+            <p>Your own bed, wardrobe and study table, power backup, RO drinking water, and weekly cleaning of rooms and washrooms by our staff. Meals are not included.</p>
           </div>
         </div>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            When can parents visit their daughter?
+            Can parents visit?
             <span class="faq-chevron">▼</span>
           </button>
           <div class="faq-answer">
-            <p>Parents are welcome to visit every weekend during visiting hours — Saturday and Sunday, 10:00 AM to 6:00 PM. Weekday visits can be arranged with prior notice to the warden. Parents also have direct WhatsApp access to the owner for real-time updates.</p>
+            <p>Yes, anytime. Just give us a call before you come.</p>
           </div>
         </div>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            What is the difference between a hostel and a PG?
+            Is there a security deposit?
             <span class="faq-chevron">▼</span>
           </button>
           <div class="faq-answer">
-            <p>A hostel typically has dormitory-style bunk beds, shared bathrooms, and institutional management. A PG (Paying Guest) like Jyoti Girls PG offers private or semi-private rooms with proper beds, personal storage, and a homely, family-run environment. We combine the safety of a hostel with the comfort of a home — no bunk beds, ever.</p>
+            <p>Yes, one month's rent, paid at admission. Please give at least 30 days' notice before leaving; the deposit can be adjusted against your last month's rent.</p>
           </div>
         </div>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            Is there a security deposit? How does it work?
+            How do I reserve a bed?
             <span class="faq-chevron">▼</span>
           </button>
           <div class="faq-answer">
-            <p>Yes, a refundable security deposit of one month's rent is collected at the time of admission. This is fully refunded within 7 days of vacating, subject to no damage to property. No hidden charges — all costs are communicated upfront.</p>
+            <p>WhatsApp or call us to check availability, visit to see the room, pay a token amount to hold the bed, then pay the first month's rent and deposit when you move in.</p>
           </div>
         </div>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">
-            How do I confirm admission and reserve a bed?
+            How far is the PG from the railway station?
             <span class="faq-chevron">▼</span>
           </button>
           <div class="faq-answer">
-            <p>Step 1: WhatsApp or call us to check current availability. Step 2: Schedule a visit to see the room in person. Step 3: Pay a token advance of ₹500 to hold the bed. Step 4: Complete admission formalities and pay the first month's rent + security deposit before moving in. Beds fill quickly during admission season — early enquiry is strongly recommended.</p>
+            <p>About 3.5 km from Chhatrapati Sambhajinagar railway station — around 10–12 minutes by auto rickshaw.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How is a PG different from a hostel?
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>Hostels usually have dormitories and bunk beds. Jyoti Girls PG is a family home: two girls per room, proper single beds, and the owner's family living in the same house.</p>
           </div>
         </div>
       </div>

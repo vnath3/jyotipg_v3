@@ -45,13 +45,13 @@
 
 [[redirects]]
   from = "/pages/coaching-proximity.html"
-  to = "/coaching-proximity/"
+  to = "/girls-pg-near-deogiri-college-osmanpura/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/pages/coaching-proximity"
-  to = "/coaching-proximity/"
+  to = "/girls-pg-near-deogiri-college-osmanpura/"
   status = 301
   force = true
 
@@ -81,13 +81,13 @@
 
 [[redirects]]
   from = "/pages/neet-study-environment.html"
-  to = "/neet-study-environment/"
+  to = "/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/pages/neet-study-environment"
-  to = "/neet-study-environment/"
+  to = "/"
   status = 301
   force = true
 
@@ -105,13 +105,13 @@
 
 [[redirects]]
   from = "/pages/student-life.html"
-  to = "/student-life/"
+  to = "/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/pages/student-life"
-  to = "/student-life/"
+  to = "/"
   status = 301
   force = true
 
@@ -124,6 +124,43 @@
 [[redirects]]
   from = "/pages/testimonials-parent-feedback"
   to = "/testimonials-parent-feedback/"
+  status = 301
+  force = true
+
+# Pages removed on 2026-11-29 (content described facilities the PG does not have).
+[[redirects]]
+  from = "/neet-study-environment"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/neet-study-environment/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/student-life"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/student-life/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/coaching-proximity"
+  to = "/girls-pg-near-deogiri-college-osmanpura/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/coaching-proximity/"
+  to = "/girls-pg-near-deogiri-college-osmanpura/"
   status = 301
   force = true
 
