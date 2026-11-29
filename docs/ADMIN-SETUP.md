@@ -7,13 +7,15 @@ Until these steps are done, the website form keeps writing to the original Jyoti
 and the dashboard shows "not set up yet". After setup, every enquiry is written to **both** places.
 
 ## 1. Connect the Google Sheet (about 5 minutes)
-1. Open the **Jyoti_PG_Leads** Google Sheet (or any new Sheet).
-2. Extensions → Apps Script. Create a new file, paste all of `apps-script/Code.gs`.
-3. Replace `PASTE_YOUR_TOKEN_HERE` with the long random token you were given.
-4. Deploy → New deployment → type **Web app** → Execute as **Me** → Who has access **Anyone** → Deploy → allow access.
-5. Copy the Web app URL (ends in `/exec`).
+`apps-script/Code.gs` is the full script for the **Jyoti_PG_Leads** Sheet. It keeps the original website
+webhook (`doPost` to the Leads tab) and reporting API (`doGet`: occupancy, pending_payments, recent_leads)
+exactly as they were, and adds the portal's storage in its own tabs: **Pipeline**, **Pipeline events**, **Beds**.
 
-The script adds three tabs, `leads`, `events` and `beds`, and leaves your existing tabs untouched.
+1. Open the Sheet → Extensions → Apps Script.
+2. Replace the whole script with `apps-script/Code.gs`, and set `PORTAL_TOKEN` to the token you were given. Save.
+3. Deploy → **New deployment** → Web app → Execute as **Me** → Who has access **Anyone** → Deploy.
+   Do not edit the existing deployment: it keeps serving the website and the reporting API on its current address.
+4. Copy the new Web app URL (ends in `/exec`).
 
 ## 2. Netlify environment variables (site: jyotipg)
 | Key | Value |
