@@ -1,4 +1,6 @@
 // Website lead form endpoint (/.netlify/functions/submit-lead).
+// Must stay .mjs: as .js, Netlify converts it to CommonJS and require()s the .mjs files in
+// lib/leads, which crashes on Netlify's Node with ERR_REQUIRE_ESM before any code runs.
 //
 // Writes each lead to two places:
 //   1. the admin portal's pipeline Sheet (lib/leads), when LEADS_APPS_SCRIPT_URL/TOKEN are set;

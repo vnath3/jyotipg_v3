@@ -9,7 +9,7 @@ import path from 'node:path';
 const dir = await mkdtemp(path.join(tmpdir(), 'jp-submit-'));
 process.env.LOCAL_STORE = '1';
 process.env.LOCAL_STORE_DIR = dir;
-const { handler } = await import('../netlify/functions/submit-lead.js');
+const { handler } = await import('../netlify/functions/submit-lead.mjs');
 
 const realFetch = globalThis.fetch;
 let legacyCalls = [];

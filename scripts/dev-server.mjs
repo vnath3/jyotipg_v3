@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleEvent, handleAdmin, handleAvailability } from '../lib/leads/handlers.mjs';
 import { getStore } from '../lib/leads/runtime.mjs';
-import { handler as submitLead } from '../netlify/functions/submit-lead.js';
+import { handler as submitLead } from '../netlify/functions/submit-lead.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const port = Number(process.env.PORT || 8888);
