@@ -132,3 +132,18 @@
   to = "/"
   status = 301
   force = true
+
+# The admin dashboard and its API must never be indexed or cached.
+[[headers]]
+  for = "/ops-*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/api/admin/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Content-Type-Options = "nosniff"

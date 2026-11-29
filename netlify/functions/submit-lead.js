@@ -1,175 +1,83 @@
-const buildCorsHeaders = function () {
-  return {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS'
-  };
-};
-
+// Website lead form endpoint (/.netlify/functions/submit-lead).
+//
+// Writes each lead to two places:
+//   1. the admin portal's pipeline Sheet (lib/leads), when LEADS_APPS_SCRIPT_URL/TOKEN are set;
+//   2. the original Jyoti_PG_Leads Apps Script webhook (GSHEET_WEBHOOK_URL), unchanged.
+// The visitor sees success if either save worked, so switching storage can never lose a lead.
+//
 // ESM export: package.json declares "type": "module", so a CommonJS
 // `exports.handler` fails Netlify's function bundling step.
-export const handler = async function (event) {
-  const corsHeaders = buildCorsHeaders();
+import { saveWebsiteLead } from '../../lib/leads/handlers.mjs';
+import { getStore } from '../../lib/leads/runtime.mjs';
 
-  if (event.httpMethod === 'OPTIONS') {
-    return {
-      statusCode: 204,
-      headers: corsHeaders
-    };
-  }
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS'
+};
+const reply = (statusCode, body) => ({ statusCode, headers: corsHeaders, body: JSON.stringify(body) });
 
-  if (event.httpMethod !== 'POST') {
-    return {
-      statusCode: 405,
-      headers: corsHeaders,
-      body: JSON.stringify({ error: 'method_not_allowed' })
-    };
-  }
+// Netlify passes the visitor's approximate location as base64 JSON in x-nf-geo.
+function readGeo(headers) {
+  try {
+    const raw = headers && (headers['x-nf-geo'] || headers['X-Nf-Geo']);
+    return raw ? JSON.parse(Buffer.from(raw, 'base64').toString('utf8')) : null;
+  } catch { return null; }
+}
 
-  const submitUrl = process.env.GSHEET_WEBHOOK_URL;
+async function sendToLegacySheet(url, payload) {
   const tenantSlug = 'jyoti-pg';
+  const outbound = Object.assign({}, payload, {
+    identity_type: 'slug', identity_value: tenantSlug, tenant_slug: tenantSlug,
+    source: payload.source || 'jyotipg_marketing',
+    campaign: payload.campaign || 'organic',
+    form_payload: Object.assign({ tenant_slug: tenantSlug }, payload.form_payload || {})
+  });
+  // Send the fully-enriched payload (UTM fields included). Apps Script answers 2xx/3xx on success.
+  const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(outbound) });
+  if (response.status >= 400) throw new Error(`legacy webhook ${response.status}: ${(await response.text()).slice(0, 200)}`);
+}
 
-  if (!submitUrl) {
-    console.error('submit-lead misconfigured: GSHEET_WEBHOOK_URL env var is not set');
-    return {
-      statusCode: 500,
-      headers: corsHeaders,
-      body: JSON.stringify({ error: 'server_misconfigured' })
-    };
-  }
-  const debugLogs = process.env.LEAD_DEBUG_LOGS === '1';
-
-  const maskSensitive = function (value) {
-    if (!value || typeof value !== 'string') {
-      return value;
-    }
-    if (value.length <= 4) {
-      return '****';
-    }
-    return value.slice(0, 2) + '****' + value.slice(-2);
-  };
+export const handler = async function (event) {
+  if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: corsHeaders };
+  if (event.httpMethod !== 'POST') return reply(405, { error: 'method_not_allowed' });
 
   let payload = {};
   try {
-    const rawBody = event.isBase64Encoded
-      ? Buffer.from(event.body || '', 'base64').toString('utf8')
-      : event.body;
+    const rawBody = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : event.body;
     payload = rawBody ? JSON.parse(rawBody) : {};
-  } catch (error) {
-    return {
-      statusCode: 400,
-      headers: corsHeaders,
-      body: JSON.stringify({ error: 'invalid_json' })
-    };
+  } catch {
+    return reply(400, { error: 'invalid_json' });
+  }
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return reply(400, { error: 'invalid_json' });
+
+  // Server-side checks: the endpoint is public and can be POSTed to directly.
+  const name = typeof payload.name === 'string' ? payload.name.trim() : '';
+  const phone = typeof payload.phone === 'string' ? payload.phone.trim() : '';
+  if (!name) return reply(400, { error: 'invalid_name' });
+  if (!/^\+?\d{10,15}$/.test(phone.replace(/[\s-]/g, ''))) return reply(400, { error: 'invalid_phone' });
+  // Honeypot: a hidden field people never fill but bots do. Pretend success, store nothing.
+  if (payload.website_url) return reply(200, { status: 'ok', message: 'Lead captured' });
+  payload.name = name;
+  payload.phone = phone;
+
+  const legacyUrl = process.env.GSHEET_WEBHOOK_URL;
+  const store = getStore();
+  if (!legacyUrl && !store) {
+    console.error('submit-lead misconfigured: neither GSHEET_WEBHOOK_URL nor the leads store is set');
+    return reply(500, { error: 'server_misconfigured' });
   }
 
-  // Basic server-side validation — the client already checks these, but the
-  // endpoint is public and can be POSTed to directly, so don't trust the
-  // client alone.
-  const nameValue = typeof payload.name === 'string' ? payload.name.trim() : '';
-  const phoneValue = typeof payload.phone === 'string' ? payload.phone.trim() : '';
-  if (!nameValue) {
-    return {
-      statusCode: 400,
-      headers: corsHeaders,
-      body: JSON.stringify({ error: 'invalid_name' })
-    };
-  }
-  if (!/^\+?\d{10,15}$/.test(phoneValue.replace(/[\s-]/g, ''))) {
-    return {
-      statusCode: 400,
-      headers: corsHeaders,
-      body: JSON.stringify({ error: 'invalid_phone' })
-    };
-  }
-  // Simple honeypot: a hidden field the client never sets but a bot filling
-  // every field blindly might.
-  if (payload.website_url) {
-    return {
-      statusCode: 200,
-      headers: corsHeaders,
-      body: JSON.stringify({ status: 'ok', message: 'Lead captured' })
-    };
-  }
+  const jobs = [];
+  if (store) jobs.push(saveWebsiteLead({ ...payload, page: payload.page || payload.source }, { store, geo: readGeo(event.headers) }).then(r => {
+    if (!r.saved) throw new Error(r.invalid ? 'pipeline rejected lead as invalid' : 'pipeline did not save');
+    return 'pipeline';
+  }));
+  if (legacyUrl) jobs.push(sendToLegacySheet(legacyUrl, payload).then(() => 'legacy'));
 
-  const outboundPayload = Object.assign({}, payload, {
-    name: nameValue,
-    phone: phoneValue,
-    identity_type: 'slug',
-    identity_value: tenantSlug,
-    tenant_slug: tenantSlug
-  });
-
-  if (!outboundPayload.source) {
-    outboundPayload.source = 'jyotipg_marketing';
-  }
-
-  if (!outboundPayload.campaign) {
-    outboundPayload.campaign = 'organic';
-  }
-
-  if (!outboundPayload.form_payload) {
-    outboundPayload.form_payload = {};
-  }
-
-  if (!outboundPayload.form_payload.tenant_slug) {
-    outboundPayload.form_payload.tenant_slug = tenantSlug;
-  }
-
-  if (debugLogs) {
-    const safePayload = JSON.parse(JSON.stringify(outboundPayload));
-    if (safePayload.contact && safePayload.contact.phone) {
-      safePayload.contact.phone = maskSensitive(String(safePayload.contact.phone));
-    }
-    console.log('lead-submit debug payload', safePayload);
-    console.log('lead-submit debug config', {
-      submitUrl: submitUrl,
-      tenantSlug: tenantSlug
-    });
-  }
-
-  try {
-    // Send the fully-enriched payload (includes utm_source/utm_medium/
-    // utm_campaign/utm_content/utm_term from the client, plus the
-    // identity/tenant fields added above) — previously this rebuilt a
-    // narrow object from scratch and silently dropped every UTM field,
-    // so every lead in the Sheet looked like untracked organic traffic.
-    const response = await fetch(submitUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(outboundPayload)
-    });
-
-    const responseText = await response.text();
-
-    if (debugLogs) {
-      console.log('gsheet-webhook response', {
-        status: response.status,
-        body: responseText
-      });
-    }
-
-    // Apps Script always returns 200 even on redirect — treat any
-    // 2xx or 3xx as success
-    const succeeded = response.status < 400;
-
-    return {
-      statusCode: succeeded ? 200 : response.status,
-      headers: corsHeaders,
-      body: JSON.stringify({
-        status: succeeded ? 'ok' : 'error',
-        message: succeeded ? 'Lead captured' : responseText
-      })
-    };
-
-  } catch (error) {
-    if (debugLogs) {
-      console.log('gsheet-webhook error', error.message);
-    }
-    return {
-      statusCode: 502,
-      headers: corsHeaders,
-      body: JSON.stringify({ error: 'upstream_error', message: error.message })
-    };
-  }
+  const results = await Promise.allSettled(jobs);
+  results.filter(r => r.status === 'rejected').forEach(r => console.error('submit-lead save failed:', r.reason && r.reason.message));
+  const saved = results.filter(r => r.status === 'fulfilled').map(r => r.value);
+  if (!saved.length) return reply(502, { error: 'upstream_error' });
+  return reply(200, { status: 'ok', message: 'Lead captured', saved });
 };
