@@ -425,8 +425,12 @@ dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 2
       $('#outDlg').close();toast('Marked as moved out · bed is free');return load();
     }).catch(function(){$('#outErr').textContent='Could not save. Check your connection.'});
   });
+  // Read-only hook for the admin assistant (assistant.js): live data plus the same helpers and dialogs.
+  window.JP={get data(){return state.data},load:load,openPay:openPay,openOut:openOut,rentMsg:rentMsg,waText:waText,visitLabel:visitLabel,visitDate:visitDate,istDay:istDay,esc:esc,first:first,ago:ago,rs:rs,monthName:monthName,dmy:dmy,
+    STATUS:STATUS,COLLEGE:COLLEGE,RST:RST,FOLLOW_H:FOLLOW_H,goTab:function(t){var b=document.querySelector('[data-tab="'+t+'"]');if(b)b.click();window.scrollTo(0,0)},addLead:function(){$('#addBtn').click()}};
   load();
 })();
 </script>
+<script src="/ops-b634b8c0fc1e/assistant.js" defer></script>
 </body>
 </html>
