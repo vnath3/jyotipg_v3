@@ -13,11 +13,12 @@ import Layout from '../layouts/Layout.astro';
       <h1 class="section-heading">Resident enrollment form</h1>
       <p class="section-lead">Fill this once before moving in. It takes about 5 minutes. Keep your Aadhaar card and college ID ready to photograph.</p>
 
+      <div class="en-progress" aria-hidden="true"><div class="en-bar"><span id="enBar"></span></div><span id="enCount">0% done</span></div>
       <form id="enrollForm" novalidate>
         <input type="text" name="website_url" autocomplete="off" tabindex="-1" aria-hidden="true" class="hp" />
 
-        <fieldset class="card en-sec">
-          <legend>1. Resident</legend>
+        <div class="card en-sec reveal">
+          <h2 class="en-title"><span class="en-num">1</span>Resident</h2>
           <div class="form-group"><label for="e-name">Full name (as on Aadhaar) *</label><input id="e-name" name="name" required maxlength="80" autocomplete="name" /><small class="ferr" data-for="name"></small></div>
           <div class="form-group"><label for="e-phone">Mobile number *</label><input id="e-phone" name="phone" type="tel" inputmode="tel" required maxlength="16" autocomplete="tel-national" placeholder="98765 43210" /><small class="ferr" data-for="phone"></small></div>
           <div class="form-group"><label for="e-dob">Date of birth *</label><input id="e-dob" name="dob" type="date" required /><small class="ferr" data-for="dob"></small></div>
@@ -27,37 +28,52 @@ import Layout from '../layouts/Layout.astro';
             <select id="e-college" name="college" required><option value="">Choose</option><option value="deogiri">Deogiri College</option><option value="diems">DIEMS</option><option value="other">Other</option></select><small class="ferr" data-for="college"></small></div>
           <div class="form-group"><label for="e-course">Course and year *</label><input id="e-course" name="course" required maxlength="80" placeholder="e.g. B.Sc first year" /><small class="ferr" data-for="course"></small></div>
           <div class="form-group"><label for="e-move">Move-in date *</label><input id="e-move" name="move_in_date" type="date" required /><small class="ferr" data-for="move_in_date"></small></div>
-        </fieldset>
+        </div>
 
-        <fieldset class="card en-sec">
-          <legend>2. Parent or guardian</legend>
+        <div class="card en-sec reveal">
+          <h2 class="en-title"><span class="en-num">2</span>Parent or guardian</h2>
           <div class="form-group"><label for="e-pname">Name *</label><input id="e-pname" name="parent_name" required maxlength="60" /><small class="ferr" data-for="parent_name"></small></div>
           <div class="form-group"><label for="e-prel">Relation *</label>
             <select id="e-prel" name="parent_relation" required><option value="">Choose</option><option value="mother">Mother</option><option value="father">Father</option><option value="guardian">Guardian</option><option value="other">Other</option></select><small class="ferr" data-for="parent_relation"></small></div>
           <div class="form-group"><label for="e-pphone">Mobile number *</label><input id="e-pphone" name="parent_phone" type="tel" inputmode="tel" required maxlength="16" placeholder="98765 43210" /><small class="ferr" data-for="parent_phone"></small></div>
-        </fieldset>
+        </div>
 
-        <fieldset class="card en-sec">
-          <legend>3. Documents</legend>
+        <div class="card en-sec reveal">
+          <h2 class="en-title"><span class="en-num">3</span>Documents</h2>
           <p class="hint">Photos stay private: only the PG owner can see them. We never ask for your full Aadhaar number.</p>
-          <div class="form-group"><label for="e-a4">Last 4 digits of Aadhaar *</label><input id="e-a4" name="aadhaar_last4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="1234" style="max-width:140px" /><small class="ferr" data-for="aadhaar_last4"></small></div>
+          <div class="form-group"><label for="e-a4">Last 4 digits of Aadhaar *</label><input id="e-a4" name="aadhaar_last4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="1234" /><small class="ferr" data-for="aadhaar_last4"></small></div>
           <div class="doc" data-kind="aadhaar">
-            <label>Masked Aadhaar card photo *</label>
+            <span class="doc-label">Masked Aadhaar card photo *</span>
             <p class="hint">Cover the first 8 digits with your finger or paper before taking the photo, or download the "masked Aadhaar" from the mAadhaar app or myaadhaar.uidai.gov.in.</p>
-            <input type="file" accept="image/*" id="d-aadhaar" /><img class="preview" alt="" hidden /><small class="ferr" data-for="aadhaar"></small>
+            <label class="drop" for="d-aadhaar">
+              <img class="preview" alt="" hidden />
+              <span class="drop-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+              <span class="drop-txt"><b>Tap to add a photo</b><small>Camera or gallery</small></span>
+            </label>
+            <input type="file" accept="image/*" id="d-aadhaar" class="sr-only" /><small class="ferr" data-for="aadhaar"></small>
           </div>
           <div class="doc" data-kind="college_id">
-            <label>College ID card or admission receipt *</label>
-            <input type="file" accept="image/*" id="d-college_id" /><img class="preview" alt="" hidden /><small class="ferr" data-for="college_id"></small>
+            <span class="doc-label">College ID card or admission receipt *</span>
+            <label class="drop" for="d-college_id">
+              <img class="preview" alt="" hidden />
+              <span class="drop-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+              <span class="drop-txt"><b>Tap to add a photo</b><small>Camera or gallery</small></span>
+            </label>
+            <input type="file" accept="image/*" id="d-college_id" class="sr-only" /><small class="ferr" data-for="college_id"></small>
           </div>
           <div class="doc" data-kind="photo">
-            <label>Your photo (optional)</label>
-            <input type="file" accept="image/*" id="d-photo" /><img class="preview" alt="" hidden /><small class="ferr" data-for="photo"></small>
+            <span class="doc-label">Your photo (optional)</span>
+            <label class="drop" for="d-photo">
+              <img class="preview" alt="" hidden />
+              <span class="drop-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+              <span class="drop-txt"><b>Tap to add a photo</b><small>Camera or gallery</small></span>
+            </label>
+            <input type="file" accept="image/*" id="d-photo" class="sr-only" /><small class="ferr" data-for="photo"></small>
           </div>
-        </fieldset>
+        </div>
 
-        <fieldset class="card en-sec">
-          <legend>4. Stay terms and consent</legend>
+        <div class="card en-sec reveal">
+          <h2 class="en-title"><span class="en-num">4</span>Stay terms and consent</h2>
           <ul class="terms">
             <li>Twin sharing: ₹5,000 per bed per month. Meals are not included.</li>
             <li>Deposit: one month's rent. Give 30 days' notice before leaving, or the deposit is adjusted against your last month.</li>
@@ -69,14 +85,16 @@ import Layout from '../layouts/Layout.astro';
             <p><strong>The resident is under 18.</strong> A parent or guardian must agree. The owner will also call the parent to confirm.</p>
             <label class="check"><input type="checkbox" name="parent_consent" /> <span>I am the parent or guardian named above and I consent to this enrollment and to these details being kept. *</span></label><small class="ferr" data-for="parent_consent"></small>
           </div>
-        </fieldset>
+        </div>
 
         <div class="err" id="formErr" role="alert"></div>
-        <button type="submit" class="btn-primary" id="enrollBtn" style="width:100%;justify-content:center">Submit enrollment</button>
+        <button type="submit" class="btn-primary" id="enrollBtn" style="width:100%;justify-content:center" disabled>Submit enrollment</button>
+        <p class="en-left" id="enLeft" aria-live="polite"></p>
         <p class="form-note">Mrs. Nath or the owner will check your form and confirm on WhatsApp.</p>
       </form>
 
       <div id="enrollDone" class="card done" hidden>
+        <div class="done-ico" aria-hidden="true">🎉</div>
         <h2>Thank you, your form is submitted</h2>
         <p>We will check your details and confirm on WhatsApp. For anything urgent, call <a href="tel:+919922333305">+91 99223 33305</a>.</p>
       </div>
@@ -84,24 +102,45 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <style>
-    .enroll { padding: 40px 0 60px; background: var(--color-bg-base); }
+    .enroll { padding: 28px 0 60px; background: var(--color-bg-base); }
     .enroll-wrap { max-width: 640px; }
-    .en-sec { border: 1px solid var(--color-border); margin: 0 0 18px; padding: 18px; }
-    .en-sec legend { font-weight: 700; font-size: 1.05rem; padding: 0 6px; color: var(--color-primary); }
+    .en-progress { position: sticky; top: 64px; z-index: 20; display: flex; align-items: center; gap: 10px; padding: 10px 0; margin: 8px 0 14px; background: var(--color-bg-base); font-size: 0.8rem; font-weight: 600; color: var(--color-primary); }
+    .en-bar { flex: 1; height: 8px; border-radius: 99px; background: var(--color-primary-pale); overflow: hidden; }
+    .en-bar span { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--color-cta), var(--color-accent)); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+    .en-sec { margin: 0 0 16px; padding: 20px 18px 8px; }
+    .en-title { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; margin: 0 0 16px; color: var(--color-text-primary); }
+    .en-num { width: 28px; height: 28px; flex: none; border-radius: 50%; display: inline-grid; place-items: center; font-size: 0.85rem; color: #fff; background: var(--color-primary); font-family: var(--font-main); }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .hint { font-size: 0.85rem; color: var(--color-text-muted); margin: 4px 0 10px; }
-    .doc { margin: 14px 0 18px; }
-    .doc label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--color-text-secondary); }
-    .doc input[type=file] { width: 100%; font-size: 0.9rem; }
-    .preview { display: block; max-width: 200px; max-height: 160px; margin-top: 8px; border-radius: 8px; border: 1px solid var(--color-border); object-fit: cover; }
-    .ferr { display: block; color: #B3261E; font-size: 0.82rem; min-height: 0; margin-top: 4px; }
-    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; margin: 10px 0 2px; line-height: 1.45; }
-    .check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); }
+    .hint { font-size: 0.85rem; color: var(--color-text-muted); margin: 2px 0 10px; line-height: 1.5; }
+    .doc { margin: 4px 0 18px; }
+    .doc-label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--color-text-secondary); }
+    .drop { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 76px; padding: 12px 14px; border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg-subtle); cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
+    .drop:active { transform: scale(.98); }
+    .drop:hover { border-color: var(--color-primary-light); }
+    .drop.has { border-style: solid; border-color: var(--color-primary); background: var(--color-primary-pale); }
+    .doc input:focus-visible + .ferr, .doc:focus-within .drop { outline: 3px solid var(--color-primary-light); outline-offset: 2px; }
+    .drop-ico { width: 48px; height: 48px; flex: none; border-radius: 14px; display: grid; place-items: center; background: #fff; color: var(--color-primary); box-shadow: var(--shadow-card); }
+    .drop-txt { display: flex; flex-direction: column; line-height: 1.3; }
+    .drop-txt b { font-size: 0.95rem; color: var(--color-text-primary); }
+    .drop-txt small { font-size: 0.8rem; color: var(--color-text-muted); }
+    .preview { width: 64px; height: 64px; flex: none; border-radius: 12px; object-fit: cover; border: 2px solid #fff; box-shadow: var(--shadow-card); animation: pop .35s cubic-bezier(.2,1.4,.4,1); }
+    .preview:not([hidden]) + .drop-ico { display: none; }
+    @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+    .ferr { display: block; color: #B3261E; font-size: 0.82rem; margin-top: 4px; }
+    .ferr:empty { display: none; }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; margin: 12px 0 2px; line-height: 1.45; }
+    .check input { margin-top: 3px; width: 20px; height: 20px; flex: none; accent-color: var(--color-primary); }
     .terms { margin: 0 0 8px 18px; font-size: 0.92rem; color: var(--color-text-secondary); }
     .terms li { margin-bottom: 4px; }
-    .minor { margin-top: 14px; padding: 12px; border-radius: 10px; background: #FBEBDD; }
-    .err { color: #B3261E; min-height: 22px; margin: 6px 0; font-size: 0.92rem; }
-    .done h2 { color: var(--color-primary); font-size: 1.25rem; margin-bottom: 8px; }
+    .minor { margin: 14px 0 10px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--color-accent-soft); }
+    .err { color: #B3261E; min-height: 0; margin: 6px 0; font-size: 0.92rem; }
+    .err:empty { display: none; }
+    .en-left { text-align: center; font-size: 0.85rem; color: var(--color-text-muted); margin-top: 8px; }
+    #enrollBtn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+    .done { text-align: center; padding: 32px 20px; }
+    .done h2 { color: var(--color-primary); font-size: 1.35rem; margin: 10px 0 8px; }
+    .done-ico { font-size: 3rem; animation: pop .6s cubic-bezier(.2,1.4,.4,1); }
   </style>
 
   <script is:inline>
@@ -114,7 +153,7 @@ import Layout from '../layouts/Layout.astro';
     function age(dob) { if (!dob) return null; var a = dob.split('-').map(Number), t = istToday().split('-').map(Number); return t[0] - a[0] - ((t[1] < a[1] || (t[1] === a[1] && t[2] < a[2])) ? 1 : 0); }
     var dobEl = form.elements.dob, minorBox = document.getElementById('minorBox');
     function checkMinor() { var a = age(dobEl.value); minorBox.hidden = !(a !== null && a < 18); }
-    dobEl.addEventListener('change', checkMinor);
+    dobEl.addEventListener('change', checkMinor); dobEl.addEventListener('input', checkMinor);
     dobEl.max = istToday();
 
     // Phone photos are 3-8 MB; shrink to 1600 px JPEG in the browser so the upload is quick and small.
@@ -135,13 +174,48 @@ import Layout from '../layouts/Layout.astro';
     }
     form.querySelectorAll('.doc').forEach(function (box) {
       var kind = box.dataset.kind, input = box.querySelector('input[type=file]'), prev = box.querySelector('.preview'), err = box.querySelector('.ferr');
+      var drop = box.querySelector('.drop'), txt = box.querySelector('.drop-txt');
       input.addEventListener('change', function () {
-        err.textContent = ''; delete docs[kind]; prev.hidden = true;
+        err.textContent = ''; delete docs[kind]; prev.hidden = true; drop.classList.remove('has');
+        txt.innerHTML = '<b>Tap to add a photo</b><small>Camera or gallery</small>'; update();
         var f = input.files && input.files[0]; if (!f) return;
-        shrink(f).then(function (d) { docs[kind] = d; prev.src = d; prev.hidden = false; })
-          .catch(function () { err.textContent = 'This photo could not be read. Please take a new photo (JPG or PNG).'; input.value = ''; });
+        txt.innerHTML = '<b>Preparing photo…</b><small>One moment</small>';
+        shrink(f).then(function (d) { docs[kind] = d; prev.src = d; prev.hidden = false; drop.classList.add('has'); txt.innerHTML = '<b>Photo added ✓</b><small>Tap to change</small>'; update(); })
+          .catch(function () { err.textContent = 'This photo could not be read. Please take a new photo (JPG or PNG).'; input.value = ''; txt.innerHTML = '<b>Tap to add a photo</b><small>Camera or gallery</small>'; update(); });
       });
     });
+
+    // Submit stays disabled until every required item is filled; a line under it says what is left.
+    var btn = document.getElementById('enrollBtn'), leftEl = document.getElementById('enLeft'), bar = document.getElementById('enBar'), cnt = document.getElementById('enCount');
+    function digits(v) { var d = String(v || '').replace(/\D/g, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 11 && d[0] === '0') d = d.slice(1); return d; }
+    function missing() {
+      var el = form.elements, a = age(el.dob.value), m = [];
+      if (el.name.value.trim().length < 2) m.push('name');
+      if (!/^[6-9]\d{9}$/.test(digits(el.phone.value))) m.push('mobile number');
+      if (!el.dob.value) m.push('date of birth');
+      if (el.address.value.trim().length < 5) m.push('home address');
+      if (!el.college.value) m.push('college');
+      if (el.course.value.trim().length < 2) m.push('course');
+      if (!el.move_in_date.value) m.push('move-in date');
+      if (el.parent_name.value.trim().length < 2) m.push("parent's name");
+      if (!el.parent_relation.value) m.push('relation');
+      if (!/^[6-9]\d{9}$/.test(digits(el.parent_phone.value))) m.push("parent's mobile");
+      if (!/^\d{4}$/.test(el.aadhaar_last4.value)) m.push('Aadhaar last 4 digits');
+      if (!docs.aadhaar) m.push('Aadhaar photo');
+      if (!docs.college_id) m.push('college ID photo');
+      if (!el.rules_accepted.checked) m.push('house rules');
+      if (!el.data_consent.checked) m.push('data consent');
+      if (a !== null && a < 18 && !el.parent_consent.checked) m.push('parent consent');
+      return m;
+    }
+    var TOTAL = 15;
+    function update() {
+      var m = missing(), done = Math.max(0, Math.min(1, 1 - m.length / TOTAL)), pct = Math.round(done * 100);
+      bar.style.width = pct + '%'; cnt.textContent = pct + '% done';
+      btn.disabled = m.length > 0;
+      leftEl.textContent = m.length ? (m.length <= 3 ? 'Still needed: ' + m.join(', ') : m.length + ' items left to fill') : 'All set! Tap Submit.';
+    }
+    form.addEventListener('input', update); form.addEventListener('change', update); update();
 
     // Clear a field's message as soon as it is changed, so old errors do not linger.
     form.addEventListener('input', clearErr); form.addEventListener('change', clearErr);
@@ -149,11 +223,11 @@ import Layout from '../layouts/Layout.astro';
     function showErrors(fields) {
       form.querySelectorAll('.ferr').forEach(function (e) { e.textContent = fields[e.dataset.for] || ''; });
       var first = Object.keys(fields)[0], el = first && form.querySelector('[data-for="' + first + '"]');
-      if (el) el.closest('.form-group, .doc, fieldset').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (el) el.closest('.form-group, .doc, .en-sec').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var btn = document.getElementById('enrollBtn'), msg = document.getElementById('formErr'); msg.textContent = '';
+      var msg = document.getElementById('formErr'); msg.textContent = '';
       var el = form.elements, body = {
         name: el.name.value, phone: el.phone.value, dob: el.dob.value, email: el.email.value, address: el.address.value,
         college: el.college.value, course: el.course.value, move_in_date: el.move_in_date.value,
@@ -170,7 +244,7 @@ import Layout from '../layouts/Layout.astro';
           else msg.textContent = x.r.status === 413 ? 'The photos are too large. Please take new photos and try again.' : 'Could not submit right now. Please try again, or WhatsApp us on +91 99223 33305.';
         })
         .catch(function () { msg.textContent = 'No connection. Please check your internet and try again.'; })
-        .then(function () { btn.disabled = false; btn.textContent = 'Submit enrollment'; });
+        .then(function () { btn.textContent = 'Submit enrollment'; update(); });
     });
   })();
   </script>
