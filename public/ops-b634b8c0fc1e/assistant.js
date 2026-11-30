@@ -3,8 +3,8 @@
 // sent anywhere and no AI service is called: questions are matched by keywords (English,
 // Hinglish), so answers are always exactly what the admin data says.
 (function () {
-  var JP = window.JP;
-  if (!JP) return;
+  var JP = window.JP, CORE = window.JPCore;
+  if (!JP || !CORE) return;
   var esc = JP.esc, rs = JP.rs, first = JP.first;
   var FACE = '<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ajfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C2"/><stop offset=".5" stop-color="#FFC75F"/><stop offset="1" stop-color="#FF9447"/></linearGradient></defs><path d="M24 3c5 8 14 14 14 25a14 14 0 0 1-28 0c0-7 5-12 8-17 1 3 2 5 4 6 1-5 1-9 2-14z" fill="url(#ajfl)"/><ellipse cx="19.2" cy="28.5" rx="2.1" ry="2.7" fill="#2A1550"/><ellipse cx="28.8" cy="28.5" rx="2.1" ry="2.7" fill="#2A1550"/><path d="M20.5 33.5q3.5 3.2 7 0" stroke="#2A1550" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="15.6" cy="32.4" r="2" fill="#FF7A8A" opacity=".55"/><circle cx="32.4" cy="32.4" r="2" fill="#FF7A8A" opacity=".55"/></svg>';
 
@@ -47,24 +47,10 @@
 
   // ── Facts from the admin data ──
   function D() { return JP.data || { leads: [], beds: [], enrollments: [], rent: { residents: [], summary: {} } }; }
-  function residents() { return ((D().rent || {}).residents || []).filter(function (r) { return r.status !== 'moved_out'; }); }
-  function facts() {
-    var d = D(), L = d.leads || [], now = Date.now(), tomorrow = JP.istDay(new Date(now + 86400000));
-    var R = residents();
-    return {
-      calls: L.filter(function (l) { return l.status === 'new'; }).sort(function (a, b) { return String(a.created_at).localeCompare(String(b.created_at)); }),
-      visits: L.filter(function (l) { return l.status === 'visit_booked' && (!l.visit_at || JP.istDay(JP.visitDate(l.visit_at)) <= tomorrow); }),
-      follow: L.filter(function (l) { return l.status === 'visited' && now - new Date(l.updated_at) > JP.FOLLOW_H * 3600000; }),
-      late: R.filter(function (r) { return r.status === 'late' || r.status === 'very_late'; }),
-      due: R.filter(function (r) { return r.status === 'due_soon' || r.status === 'due_today'; }),
-      forms: (d.enrollments || []).filter(function (e) { return e.status === 'pending'; }),
-      beds: d.beds || [],
-      sum: (d.rent || {}).summary || {}, month: (d.rent || {}).month || ''
-    };
-  }
+  function facts() { return CORE.facts(D(), new Date()); }
   function badge() {
     if (!JP.data) return;
-    var f = facts(), n = f.calls.length + f.late.length + f.forms.length + f.visits.length, dot = btn.querySelector('.aj-dot');
+    var n = CORE.attention(facts()), dot = btn.querySelector('.aj-dot');
     dot.textContent = n > 9 ? '9+' : n; dot.hidden = !n;
   }
   setInterval(badge, 3000); badge();
@@ -100,7 +86,7 @@
   function hello() { var h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
   function brief() {
     if (!JP.data) return say('Still loading your data, one moment. Tap ↻ at the top if it takes long.');
-    var f = facts(), free = f.beds.filter(function (b) { return b.status === 'free'; }).length, items = [];
+    var f = facts(), free = f.freeBeds.length, items = [];
     if (f.calls.length) items.push('📞 <b>' + f.calls.length + '</b> new enquir' + (f.calls.length === 1 ? 'y' : 'ies') + ' to call');
     if (f.visits.length) items.push('🗓️ <b>' + f.visits.length + '</b> visit' + (f.visits.length === 1 ? '' : 's') + ' today or tomorrow');
     if (f.follow.length) items.push('🔁 <b>' + f.follow.length + '</b> to follow up after a visit');
@@ -145,7 +131,7 @@
   }
   function late() {
     var f = facts();
-    if (!D().rentReady) return say('Rent tracking isn\'t connected to the sheet yet.').then(menu);
+    if (!f.rentReady) return say('Rent tracking isn\'t connected to the sheet yet.').then(menu);
     if (!f.late.length) return say('Nobody is late on rent. 🎉' + (f.due.length ? ' ' + f.due.length + ' due in the next few days.' : '')).then(function () { chips(f.due.length ? [['⏰ Show due soon', due], ['More…', menu]] : [['More…', menu]]); });
     var total = f.late.reduce(function (s, r) { return s + r.owed; }, 0);
     return say('<b>' + f.late.length + '</b> late, ' + rs(total) + ' in total. Reminders open WhatsApp with the message written; you press send:' + f.late.map(resRow).join('')).then(menu);
@@ -157,7 +143,7 @@
   }
   function collection() {
     var f = facts(), s = f.sum;
-    if (!D().rentReady) return say('Rent tracking isn\'t connected to the sheet yet.').then(menu);
+    if (!f.rentReady) return say('Rent tracking isn\'t connected to the sheet yet.').then(menu);
     if (!s.residents) return say('No residents in rent tracking yet. Approve enrollment forms and they appear here.').then(menu);
     var pct = s.expected ? Math.round(s.collected / s.expected * 100) : 0;
     return say('<b>' + JP.monthName(f.month, true) + '</b>: collected <b>' + rs(s.collected) + '</b>' + (s.expected ? ' of ' + rs(s.expected) + ' (' + pct + '%)' : '') + '.<ul><li>' + s.paid + ' of ' + s.residents + ' residents fully paid</li><li>' + (s.late || 0) + ' late, ' + (s.due || 0) + ' due soon</li><li>Total still pending: <b>' + rs(s.owed) + '</b></li></ul>')
@@ -180,35 +166,24 @@
     }).join('') + '<div class="aj-act">' + abtn('Open Enrollments', function () { JP.goTab('enroll'); close(); }, 'fill') + '</div>').then(menu);
   }
   function find(q) {
-    var d = D(), t = q.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').trim(), digits = q.replace(/\D/g, '');
-    var words = t.split(/\s+/).filter(function (w) { return w.length > 1 && ['find', 'search', 'who', 'is', 'show', 'number', 'of', 'details', 'about', 'phone', 'the', 'kaun', 'hai'].indexOf(w) < 0; });
-    if (!words.length && digits.length < 4) return null;
-    function hit(name, phone) { var n = String(name || '').toLowerCase(); return (digits.length >= 4 && String(phone || '').indexOf(digits) > -1) || (words.length && words.every(function (w) { return n.indexOf(w) > -1; })); }
-    var R = ((d.rent || {}).residents || []).filter(function (r) { return hit(r.name, r.phone); });
-    var L = (d.leads || []).filter(function (l) { return hit(l.name, l.phone); }).slice(0, 5);
-    var E = (d.enrollments || []).filter(function (e) { return e.status === 'pending' && hit(e.name, e.phone); });
-    if (!R.length && !L.length && !E.length) return null;
+    var m = CORE.findMatches(D(), q);
+    if (!m) return null;
     var html = 'Here\'s what I found:';
-    R.forEach(function (r) { html += resRow(r).replace('</small>', ' · ' + esc((JP.RST[r.status] || [r.status])[0]) + '</small>'); });
-    L.forEach(function (l) { if (!R.some(function (r) { return r.phone === l.phone; })) html += leadRow(l); });
-    E.forEach(function (e) { html += '<div class="aj-row"><b>' + esc(e.name) + '</b><small>Enrollment form waiting for approval</small><div class="aj-act">' + abtn('Open Enrollments', function () { JP.goTab('enroll'); close(); }) + '</div></div>'; });
+    m.residents.forEach(function (r) { html += resRow(r).replace('</small>', ' · ' + esc((JP.RST[r.status] || [r.status])[0]) + '</small>'); });
+    m.leads.forEach(function (l) { html += leadRow(l); });
+    m.forms.forEach(function (e) { html += '<div class="aj-row"><b>' + esc(e.name) + '</b><small>Enrollment form waiting for approval</small><div class="aj-act">' + abtn('Open Enrollments', function () { JP.goTab('enroll'); close(); }) + '</div></div>'; });
     return say(html).then(menu);
   }
   function unknown() { return say('I can help with these. Pick one, or type a name or phone number to find someone:').then(menu); }
 
+  var ROUTES = { brief: brief, late: late, due: due, collection: collection, beds: beds, calls: calls, visits: visits, forms: forms,
+    add: function () { JP.addLead(); return say('Opened the add-lead form for you.').then(menu); },
+    refresh: function () { return JP.load().then(function () { return say('Refreshed. Here\'s the latest:'); }).then(brief); },
+    menu: unknown };
   function answer(text) {
-    var t = text.toLowerCase();
-    if (/^(hi|hello|hey|namaste|summary|brief|today|aaj|status|update|what.?s up)\b|what.*(need|pending today)/.test(t)) return brief();
-    if (/late|overdue|not paid|unpaid|baaki|baki|defaulter|kisne.*nahi/.test(t)) return late();
-    if (/due|upcoming|this week|reminder/.test(t)) return due();
-    if (/collect|income|received|how much|kitna|kamai|month.*rent|rent.*month|total/.test(t)) return collection();
-    if (/bed|room|vacan|free|khali|occupan|full/.test(t)) return beds();
-    if (/call|enquir|inquir|new lead|lead/.test(t) && !/add|new lead form/.test(t)) return calls();
-    if (/visit|tour|aane/.test(t)) return visits();
-    if (/form|enrol|approve|document|aadhaar/.test(t)) return forms();
-    if (/add|create|naya/.test(t)) { JP.addLead(); return say('Opened the add-lead form for you.').then(menu); }
-    if (/refresh|reload/.test(t)) { return JP.load().then(function () { return say('Refreshed. Here\'s the latest:'); }).then(brief); }
-    return find(text) || unknown();
+    var i = CORE.intent(text);
+    if (i === 'find') return find(text) || unknown();
+    return ROUTES[i]();
   }
 
   box.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); var v = input.value.trim(); if (!v) return; input.value = ''; me(v); answer(v); });
