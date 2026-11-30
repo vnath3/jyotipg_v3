@@ -6,7 +6,7 @@
  *   2. Reporting API (original): GET ?token=...&action=occupancy|pending_payments|recent_leads,
  *      reading the Tenants, Payments, Properties and Leads tabs (token in Script Properties: API_TOKEN).
  *   3. Admin portal storage (new): POST with "token", "action" and "tab" -> reads/writes the
- *      "Pipeline", "Pipeline events", "Beds" and "Enrollments" tabs. It never touches the tabs above.
+ *      "Pipeline", "Pipeline events", "Beds", "Enrollments" and "Rent" tabs. It never touches the tabs above.
  *
  * Deploy with Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
  * Existing deployments keep running their own version untouched, so the website webhook and the
@@ -155,7 +155,9 @@ const PORTAL_TABS = {
   beds: { sheet: 'Beds', columns: ['bed_id', 'room', 'status', 'lead_id', 'resident', 'free_from', 'notes', 'updated_at'] },
   enrollments: { sheet: 'Enrollments', columns: ['id', 'created_at', 'status', 'name', 'phone', 'dob', 'email', 'address', 'college', 'course',
     'parent_name', 'parent_relation', 'parent_phone', 'move_in_date', 'aadhaar_last4', 'docs', 'minor', 'parent_consent',
-    'consent_version', 'lead_id', 'bed_id', 'rent', 'deposit', 'rent_due_day', 'notes', 'reviewed_at', 'updated_at'] }
+    'consent_version', 'lead_id', 'bed_id', 'rent', 'deposit', 'rent_due_day', 'notes', 'reviewed_at', 'updated_at',
+    'moved_out_at', 'deposit_outcome'] },
+  rent: { sheet: 'Rent', columns: ['id', 'enrollment_id', 'month', 'amount', 'paid_on', 'method', 'note', 'created_at'] }
 };
 const PORTAL_MAX_ROWS = 20000;
 
