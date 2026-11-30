@@ -7,7 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#5B2EA6">
 <link rel="icon" href="/favicon-32.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Leads · Jyoti Girls PG</title>
+<title>Admin · Jyoti Girls PG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{--ink:#1E1530;--green:#5B2EA6;--soft:#EFE7FB;--line:#E7DFF5;--grey:#6E6485;--bg:#FBF8FF;--red:#B3261E;--amber:#B35E27;--amberSoft:#FFF3DC;--gold:#FFF1C9}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -47,21 +49,49 @@ dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 2
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13.5px;margin:6px 0}.kv dt{color:var(--grey)}.kv dd{margin:0}
 .tabs .badge{background:var(--amber);color:#fff;border-radius:999px;padding:0 7px;font-size:12px;margin-left:4px}.qr{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.qr img{width:120px;height:120px;border:1px solid var(--line);border-radius:10px}
 .rent-sum{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}@media(min-width:720px){.rent-sum{grid-template-columns:repeat(4,1fr)}}
-.bar{height:8px;border-radius:9px;background:#eee;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6D3BD1,#FFB547)}
+.rbar{height:8px;border-radius:9px;background:#EFE7FB;overflow:hidden;margin-top:6px}.rbar i{display:block;height:100%;background:linear-gradient(90deg,#6D3BD1,#FFB547)}
 .months{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.months span{font-size:12px;padding:3px 8px;border-radius:999px;background:#F3EDFC}.months .ok{background:#E3F5EA;color:#1E7A43}.months .bad{background:#FDECEA;color:#B3261E}.months .soon{background:#FFF3DC;color:#7A4B00}
 .pays{font-size:13px;color:var(--grey);margin-top:6px}.pays div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-top:1px dashed var(--line)}.pays button{border:0;background:none;color:var(--red);cursor:pointer;font-size:13px}
 .chiprow{display:flex;gap:8px;flex-wrap:wrap}.chiprow label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 12px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;color:inherit;cursor:pointer}.chiprow input{width:auto}
+/* ── v4 skin: matches the website (violet + sunny yellow, Bricolage headings, soft cards) ── */
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(100% 40% at 100% 0%,#EADFFD 0%,transparent 70%) fixed,radial-gradient(80% 35% at 0% 100%,#FFF0D6 0%,transparent 70%) fixed,var(--bg)}
+h1,h2,.name,.kpi b,.phone,.dlg h2,#login h1{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.01em}
+.top{background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-logo{width:34px;height:38px;flex:none}.top h1{font-size:17px;line-height:1.15}
+.btn{transition:transform .15s,box-shadow .2s,background .2s}.btn:active{transform:scale(.95)}
+.btn.fill,.btn.cta{border:0;color:#fff;background:linear-gradient(135deg,#7B4AE2 0%,#6D3BD1 45%,#5B2EA6 100%);box-shadow:0 6px 16px rgba(109,59,209,.28)}
+.btn.ghost{background:rgba(255,255,255,.7)}
+.kpi,.lead,.card,.bed,.empty{border-radius:18px;border-color:var(--line);box-shadow:0 2px 12px rgba(59,31,115,.06)}
+.kpi b{background:linear-gradient(135deg,#5B2EA6,#A07BEA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi.warn{background:#FDF1F0}.kpi.warn b{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--red)}
+.tabs{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 2px 12px rgba(59,31,115,.06);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,#7B4AE2,#5B2EA6);color:#fff;box-shadow:0 4px 12px rgba(109,59,209,.3)}
+.tabs .badge{background:#FFB547;color:#1E1530}
+.sec h2 .n{background:linear-gradient(135deg,#7B4AE2,#5B2EA6)}
+.pill.gold{background:#FFF3DC;color:#7A4B00}.pill.amber,.pill[class~=amber]{background:#FFF3DC;color:#7A4B00}
+.bed{border-left-color:#22B35E}.bed.reserved{border-left-color:#FFB547}.bed.occupied{border-left-color:#8B67D9}
+.bar i{background:linear-gradient(90deg,#6D3BD1,#A07BEA)}
+select:focus,textarea:focus,input:focus,.search:focus{outline:none;border-color:#8B67D9;box-shadow:0 0 0 3px rgba(139,103,217,.18)}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,#7B4AE2,#5B2EA6);border-color:transparent}
+#login{border-radius:24px;box-shadow:0 20px 50px rgba(59,31,115,.14);text-align:center}.login-logo{display:block;margin:0 auto 10px}#login form{text-align:left}#login button{width:100%;justify-content:center}
+#login button[type=submit],#login form>button{border:0;color:#fff;background:linear-gradient(135deg,#7B4AE2,#5B2EA6)}
+dialog{border-radius:22px;box-shadow:0 30px 80px rgba(30,21,48,.35)}dialog[open]{animation:dlgIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.toast{background:linear-gradient(135deg,#7B4AE2,#5B2EA6);box-shadow:0 10px 24px rgba(59,31,115,.3)}
+.intro .lead,.intro .kpi,.intro .bed,.intro .card{animation:cardIn .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.intro .lead,.intro .kpi,.intro .bed,.intro .card,dialog[open]{animation:none}.btn{transition:none}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <section id="login" hidden>
-  <h1>Jyoti Girls PG</h1><div class="note">Leads dashboard. Authorised access only.</div>
+  <img class="login-logo" src="/images/logo-192.webp" width="78" height="87" alt=""><h1>Jyoti Girls PG</h1><div class="note">Owner admin · authorised access only</div>
   <form id="loginForm"><input type="text" name="username" value="admin" autocomplete="username" hidden><input id="pw" name="password" type="password" placeholder="Password" autocomplete="current-password" required><label style="display:flex;gap:8px;align-items:center;margin:10px 0;font-size:14px"><input type="checkbox" id="remember" checked style="width:auto;margin:0"> Keep me signed in on this phone (30 days)</label><div class="err" id="loginErr" role="alert"></div><button class="btn fill" style="width:100%;justify-content:center">Sign in</button></form>
 </section>
 
 <div id="app" hidden>
-  <header class="top"><h1>Jyoti PG · Leads <small id="sub"></small></h1><button class="btn sm cta" id="addBtn">+ Lead</button><button class="btn sm" id="refresh" aria-label="Refresh">↻</button><button class="btn sm ghost" id="logout">Sign out</button></header>
+  <header class="top"><img class="top-logo" src="/images/logo-96.webp" width="34" height="38" alt=""><h1>Jyoti PG Admin <small id="sub"></small></h1><button class="btn sm cta" id="addBtn">+ Lead</button><button class="btn sm" id="refresh" aria-label="Refresh">↻</button><button class="btn sm ghost" id="logout">Sign out</button></header>
   <main>
     <div class="kpis" id="kpis"></div>
     <div class="tabs" role="tablist">
@@ -293,7 +323,7 @@ dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 2
     var html='';
     if(!d.rentReady)html+='<div class="empty" style="margin-bottom:12px;border-color:#e5a29d;color:var(--red)">The Google Sheet script needs the Rent update before payments can be saved.</div>';
     var pct=S.expected?Math.min(100,Math.round(S.collected/S.expected*100)):0;
-    html+='<div class="rent-sum"><div class="kpi"><b>'+rs(S.collected)+'</b><span>collected in '+monthName(R.month||'',true)+(S.expected?' of '+rs(S.expected):'')+'</span><div class="bar"><i style="width:'+pct+'%"></i></div></div>'+
+    html+='<div class="rent-sum"><div class="kpi"><b>'+rs(S.collected)+'</b><span>collected in '+monthName(R.month||'',true)+(S.expected?' of '+rs(S.expected):'')+'</span><div class="rbar"><i style="width:'+pct+'%"></i></div></div>'+
       '<div class="kpi"><b>'+(S.paid||0)+' / '+(S.residents||0)+'</b><span>residents fully paid</span></div>'+
       '<div class="kpi'+(S.late?' warn':'')+'"><b>'+(S.late||0)+'</b><span>late</span></div>'+
       '<div class="kpi'+(S.late?' warn':'')+'"><b>'+rs(S.owed)+'</b><span>total pending</span></div></div>';
@@ -333,7 +363,7 @@ dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 2
   function bars(rows){var max=Math.max.apply(null,[1].concat(rows.map(function(r){return r[1]})));return rows.some(function(r){return r[1]})?rows.map(function(r){return'<div class="bar"><span title="'+esc(r[0])+'">'+esc(r[0])+'</span><i style="width:'+Math.max(2,Math.round(r[1]/max*55))+'%"></i><b>'+r[1]+'</b></div>'}).join(''):'<div class="note">No data yet</div>'}
   function labelled(c,map,noneLabel){return Object.keys(map).map(function(k){return[map[k],c.counts[k]||0]}).concat(c.none?[[noneLabel,c.none]]:[])}
   function chart(perDay){var max=Math.max.apply(null,[1].concat(perDay.map(function(p){return p.leads}))),w=600,h=120,bw=w/perDay.length;
-    return'<svg viewBox="0 0 '+w+' '+(h+22)+'" width="100%" role="img" aria-label="Leads per day, last 30 days">'+perDay.map(function(p,i){var bh=Math.round(p.leads/max*h);return'<rect x="'+(i*bw+1.5)+'" y="'+(h-bh)+'" width="'+(bw-3)+'" height="'+Math.max(bh,1)+'" rx="2" fill="'+(p.leads?'#1C4F3E':'#E6DDD2')+'"><title>'+p.day+': '+p.leads+'</title></rect>'}).join('')+'<text x="0" y="'+(h+16)+'" font-size="11" fill="#6F655C">'+perDay[0].day.slice(5)+'</text><text x="'+w+'" y="'+(h+16)+'" font-size="11" fill="#6F655C" text-anchor="end">'+perDay[perDay.length-1].day.slice(5)+'</text></svg>'}
+    return'<svg viewBox="0 0 '+w+' '+(h+22)+'" width="100%" role="img" aria-label="Leads per day, last 30 days">'+perDay.map(function(p,i){var bh=Math.round(p.leads/max*h);return'<rect x="'+(i*bw+1.5)+'" y="'+(h-bh)+'" width="'+(bw-3)+'" height="'+Math.max(bh,1)+'" rx="2" fill="'+(p.leads?'#6D3BD1':'#E7DFF5')+'"><title>'+p.day+': '+p.leads+'</title></rect>'}).join('')+'<text x="0" y="'+(h+16)+'" font-size="11" fill="#6E6485">'+perDay[0].day.slice(5)+'</text><text x="'+w+'" y="'+(h+16)+'" font-size="11" fill="#6E6485" text-anchor="end">'+perDay[perDay.length-1].day.slice(5)+'</text></svg>'}
   function renderInsights(){
     var s=state.data.summary,t=s.totals,r=s.response,f=s.funnel;
     var stageLabel={contacted:'Contacted',visit_booked:'Visit booked',visited:'Visited',token_paid:'Token paid',moved_in:'Moved in'};
@@ -428,9 +458,12 @@ dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 2
   // Read-only hook for the admin assistant (assistant.js): live data plus the same helpers and dialogs.
   window.JP={get data(){return state.data},load:load,openPay:openPay,openOut:openOut,rentMsg:rentMsg,waText:waText,visitLabel:visitLabel,visitDate:visitDate,istDay:istDay,esc:esc,first:first,ago:ago,rs:rs,monthName:monthName,dmy:dmy,
     STATUS:STATUS,COLLEGE:COLLEGE,RST:RST,FOLLOW_H:FOLLOW_H,goTab:function(t){var b=document.querySelector('[data-tab="'+t+'"]');if(b)b.click();window.scrollTo(0,0)},addLead:function(){$('#addBtn').click()}};
+  // Cards rise in on first load only, not on every refresh after an action.
+  document.body.classList.add('intro');setTimeout(function(){document.body.classList.remove('intro')},3000);
   load();
 })();
 </script>
+<script src="/ops-b634b8c0fc1e/assistant-core.js" defer></script>
 <script src="/ops-b634b8c0fc1e/assistant.js" defer></script>
 </body>
 </html>
