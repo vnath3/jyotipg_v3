@@ -70,14 +70,28 @@ const {
         <span></span><span></span><span></span>
       </button>
     </div>
-    <div class="navbar-drawer" id="drawer">
-      <a href="/safety-and-hygiene">Safety &amp; Hygiene</a>
-      <a href="/meals-and-facilities">Meals &amp; Facilities</a>
-      <a href="/affordable-pricing">Pricing</a>
-      <a href="/#gallery">Gallery</a>
-      <a href="/#faq">FAQ</a>
-      <a href="/admissions-contact">Admissions</a>
-      <a href="https://wa.me/919922333305" class="btn-whatsapp" style="margin-top:16px;text-align:center;">WhatsApp Us</a>
+    <div class="navbar-drawer" id="drawer" role="dialog" aria-label="Menu">
+      <p class="drawer-hi">Hi there 👋 <span>Where to?</span></p>
+      <nav class="drawer-links" aria-label="Pages">
+        {[
+          ['/', '🏠', 'Home'],
+          ['/safety-and-hygiene', '🛡️', 'Safety & cleanliness'],
+          ['/meals-and-facilities', '🍽️', 'Meals & food nearby'],
+          ['/affordable-pricing', '💰', 'Pricing'],
+          ['/#gallery', '📸', 'Gallery'],
+          ['/#faq', '❓', 'FAQ'],
+          ['/admissions-contact', '📝', 'Admissions'],
+        ].map(([href, icon, label]) => (
+          <a href={href} aria-current={(href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.replace(/\/$/, '') === href) ? 'page' : undefined}><span class="di" aria-hidden="true">{icon}</span>{label}<span class="dchev" aria-hidden="true">›</span></a>
+        ))}
+      </nav>
+      <button class="btn-primary drawer-cta" data-modal="availability">Check availability</button>
+      <div class="drawer-row">
+        <a class="drawer-pill" href="tel:+919922333305">📞 Call</a>
+        <a class="drawer-pill wa" href="https://wa.me/919922333305" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+      <button class="drawer-jyoti" type="button" data-open-chat><span class="dj-face" aria-hidden="true">🪔</span><span><b>Ask Jyoti</b><small>Quick answers, book a visit</small></span></button>
+      <a class="drawer-small" href="/enroll/">Joining us? Fill the enrollment form →</a>
     </div>
     <div class="nav-overlay" id="navOverlay"></div>
   </nav>

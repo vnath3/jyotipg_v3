@@ -25,6 +25,9 @@ document.addEventListener('keydown', function (e) {
   }
 });
 
-document.querySelectorAll('.navbar-drawer a').forEach(function (link) {
-  link.addEventListener('click', closeNav);
+document.querySelectorAll('.navbar-drawer a, .navbar-drawer button').forEach(function (el) {
+  el.addEventListener('click', closeNav);
+});
+document.querySelectorAll('[data-open-chat]').forEach(function (el) {
+  el.addEventListener('click', function () { if (window.jpOpenChat) window.jpOpenChat(); else location.href = 'https://wa.me/919922333305'; });
 });
