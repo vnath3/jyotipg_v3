@@ -1,0 +1,177 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Resident enrollment | Jyoti Girls PG"
+  description="Joining form for residents of Jyoti Girls PG, Osmanpura."
+  noindex={true}
+  hideSticky={true}
+>
+  <section class="enroll">
+    <div class="container enroll-wrap">
+      <span class="section-eyebrow">Jyoti Girls PG</span>
+      <h1 class="section-heading">Resident enrollment form</h1>
+      <p class="section-lead">Fill this once before moving in. It takes about 5 minutes. Keep your Aadhaar card and college ID ready to photograph.</p>
+
+      <form id="enrollForm" novalidate>
+        <input type="text" name="website_url" autocomplete="off" tabindex="-1" aria-hidden="true" class="hp" />
+
+        <fieldset class="card en-sec">
+          <legend>1. Resident</legend>
+          <div class="form-group"><label for="e-name">Full name (as on Aadhaar) *</label><input id="e-name" name="name" required maxlength="80" autocomplete="name" /><small class="ferr" data-for="name"></small></div>
+          <div class="form-group"><label for="e-phone">Mobile number *</label><input id="e-phone" name="phone" type="tel" inputmode="tel" required maxlength="16" autocomplete="tel-national" placeholder="98765 43210" /><small class="ferr" data-for="phone"></small></div>
+          <div class="form-group"><label for="e-dob">Date of birth *</label><input id="e-dob" name="dob" type="date" required /><small class="ferr" data-for="dob"></small></div>
+          <div class="form-group"><label for="e-email">Email (optional)</label><input id="e-email" name="email" type="email" maxlength="100" autocomplete="email" /><small class="ferr" data-for="email"></small></div>
+          <div class="form-group"><label for="e-address">Home address *</label><textarea id="e-address" name="address" required maxlength="250" rows="2" placeholder="House, street, town, district"></textarea><small class="ferr" data-for="address"></small></div>
+          <div class="form-group"><label for="e-college">College *</label>
+            <select id="e-college" name="college" required><option value="">Choose</option><option value="deogiri">Deogiri College</option><option value="diems">DIEMS</option><option value="other">Other</option></select><small class="ferr" data-for="college"></small></div>
+          <div class="form-group"><label for="e-course">Course and year *</label><input id="e-course" name="course" required maxlength="80" placeholder="e.g. B.Sc first year" /><small class="ferr" data-for="course"></small></div>
+          <div class="form-group"><label for="e-move">Move-in date *</label><input id="e-move" name="move_in_date" type="date" required /><small class="ferr" data-for="move_in_date"></small></div>
+        </fieldset>
+
+        <fieldset class="card en-sec">
+          <legend>2. Parent or guardian</legend>
+          <div class="form-group"><label for="e-pname">Name *</label><input id="e-pname" name="parent_name" required maxlength="60" /><small class="ferr" data-for="parent_name"></small></div>
+          <div class="form-group"><label for="e-prel">Relation *</label>
+            <select id="e-prel" name="parent_relation" required><option value="">Choose</option><option value="mother">Mother</option><option value="father">Father</option><option value="guardian">Guardian</option><option value="other">Other</option></select><small class="ferr" data-for="parent_relation"></small></div>
+          <div class="form-group"><label for="e-pphone">Mobile number *</label><input id="e-pphone" name="parent_phone" type="tel" inputmode="tel" required maxlength="16" placeholder="98765 43210" /><small class="ferr" data-for="parent_phone"></small></div>
+        </fieldset>
+
+        <fieldset class="card en-sec">
+          <legend>3. Documents</legend>
+          <p class="hint">Photos stay private: only the PG owner can see them. We never ask for your full Aadhaar number.</p>
+          <div class="form-group"><label for="e-a4">Last 4 digits of Aadhaar *</label><input id="e-a4" name="aadhaar_last4" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="1234" style="max-width:140px" /><small class="ferr" data-for="aadhaar_last4"></small></div>
+          <div class="doc" data-kind="aadhaar">
+            <label>Masked Aadhaar card photo *</label>
+            <p class="hint">Cover the first 8 digits with your finger or paper before taking the photo, or download the "masked Aadhaar" from the mAadhaar app or myaadhaar.uidai.gov.in.</p>
+            <input type="file" accept="image/*" id="d-aadhaar" /><img class="preview" alt="" hidden /><small class="ferr" data-for="aadhaar"></small>
+          </div>
+          <div class="doc" data-kind="college_id">
+            <label>College ID card or admission receipt *</label>
+            <input type="file" accept="image/*" id="d-college_id" /><img class="preview" alt="" hidden /><small class="ferr" data-for="college_id"></small>
+          </div>
+          <div class="doc" data-kind="photo">
+            <label>Your photo (optional)</label>
+            <input type="file" accept="image/*" id="d-photo" /><img class="preview" alt="" hidden /><small class="ferr" data-for="photo"></small>
+          </div>
+        </fieldset>
+
+        <fieldset class="card en-sec">
+          <legend>4. Stay terms and consent</legend>
+          <ul class="terms">
+            <li>Twin sharing: ₹5,000 per bed per month. Meals are not included.</li>
+            <li>Deposit: one month's rent. Give 30 days' notice before leaving, or the deposit is adjusted against your last month.</li>
+            <li>Rent is due every month on the same date as your move-in day.</li>
+          </ul>
+          <label class="check"><input type="checkbox" name="rules_accepted" /> <span>I have read and accept the <a href="/curfew-caretaker-policy/" target="_blank" rel="noopener">house rules</a>. *</span></label><small class="ferr" data-for="rules_accepted"></small>
+          <label class="check"><input type="checkbox" name="data_consent" /> <span>I agree that Jyoti Girls PG keeps these details and photos only for my stay record and police tenant verification, and deletes the photos after I leave. *</span></label><small class="ferr" data-for="data_consent"></small>
+          <div id="minorBox" class="minor" hidden>
+            <p><strong>The resident is under 18.</strong> A parent or guardian must agree. The owner will also call the parent to confirm.</p>
+            <label class="check"><input type="checkbox" name="parent_consent" /> <span>I am the parent or guardian named above and I consent to this enrollment and to these details being kept. *</span></label><small class="ferr" data-for="parent_consent"></small>
+          </div>
+        </fieldset>
+
+        <div class="err" id="formErr" role="alert"></div>
+        <button type="submit" class="btn-primary" id="enrollBtn" style="width:100%;justify-content:center">Submit enrollment</button>
+        <p class="form-note">Mrs. Nath or the owner will check your form and confirm on WhatsApp.</p>
+      </form>
+
+      <div id="enrollDone" class="card done" hidden>
+        <h2>Thank you, your form is submitted</h2>
+        <p>We will check your details and confirm on WhatsApp. For anything urgent, call <a href="tel:+919922333305">+91 99223 33305</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .enroll { padding: 40px 0 60px; background: var(--color-bg-base); }
+    .enroll-wrap { max-width: 640px; }
+    .en-sec { border: 1px solid var(--color-border); margin: 0 0 18px; padding: 18px; }
+    .en-sec legend { font-weight: 700; font-size: 1.05rem; padding: 0 6px; color: var(--color-primary); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .hint { font-size: 0.85rem; color: var(--color-text-muted); margin: 4px 0 10px; }
+    .doc { margin: 14px 0 18px; }
+    .doc label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--color-text-secondary); }
+    .doc input[type=file] { width: 100%; font-size: 0.9rem; }
+    .preview { display: block; max-width: 200px; max-height: 160px; margin-top: 8px; border-radius: 8px; border: 1px solid var(--color-border); object-fit: cover; }
+    .ferr { display: block; color: #B3261E; font-size: 0.82rem; min-height: 0; margin-top: 4px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; margin: 10px 0 2px; line-height: 1.45; }
+    .check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
+    .terms { margin: 0 0 8px 18px; font-size: 0.92rem; color: var(--color-text-secondary); }
+    .terms li { margin-bottom: 4px; }
+    .minor { margin-top: 14px; padding: 12px; border-radius: 10px; background: #FBEBDD; }
+    .err { color: #B3261E; min-height: 22px; margin: 6px 0; font-size: 0.92rem; }
+    .done h2 { color: var(--color-primary); font-size: 1.25rem; margin-bottom: 8px; }
+  </style>
+
+  <script is:inline>
+  (function () {
+    var form = document.getElementById('enrollForm');
+    if (!form) return;
+    var docs = {};
+    var ref = (new URLSearchParams(location.search).get('ref') || '').replace(/[^a-z0-9]/gi, '').slice(0, 12);
+    function istToday() { return new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); }
+    function age(dob) { if (!dob) return null; var a = dob.split('-').map(Number), t = istToday().split('-').map(Number); return t[0] - a[0] - ((t[1] < a[1] || (t[1] === a[1] && t[2] < a[2])) ? 1 : 0); }
+    var dobEl = form.elements.dob, minorBox = document.getElementById('minorBox');
+    function checkMinor() { var a = age(dobEl.value); minorBox.hidden = !(a !== null && a < 18); }
+    dobEl.addEventListener('change', checkMinor);
+    dobEl.max = istToday();
+
+    // Phone photos are 3-8 MB; shrink to 1600 px JPEG in the browser so the upload is quick and small.
+    function shrink(file) {
+      return new Promise(function (resolve, reject) {
+        var img = new Image(), url = URL.createObjectURL(file);
+        img.onload = function () {
+          var max = 1600, w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, max / Math.max(w, h));
+          var c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+          var out = c.toDataURL('image/jpeg', 0.8);
+          if (out.length > 2600000) out = c.toDataURL('image/jpeg', 0.6);
+          resolve(out);
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('unreadable')); };
+        img.src = url;
+      });
+    }
+    form.querySelectorAll('.doc').forEach(function (box) {
+      var kind = box.dataset.kind, input = box.querySelector('input[type=file]'), prev = box.querySelector('.preview'), err = box.querySelector('.ferr');
+      input.addEventListener('change', function () {
+        err.textContent = ''; delete docs[kind]; prev.hidden = true;
+        var f = input.files && input.files[0]; if (!f) return;
+        shrink(f).then(function (d) { docs[kind] = d; prev.src = d; prev.hidden = false; })
+          .catch(function () { err.textContent = 'This photo could not be read. Please take a new photo (JPG or PNG).'; input.value = ''; });
+      });
+    });
+
+    // Clear a field's message as soon as it is changed, so old errors do not linger.
+    form.addEventListener('input', clearErr); form.addEventListener('change', clearErr);
+    function clearErr(e) { var n = e.target.name || (e.target.closest('.doc') && e.target.closest('.doc').dataset.kind); var el = n && form.querySelector('.ferr[data-for="' + n + '"]'); if (el && e.target.type !== 'file') el.textContent = ''; }
+    function showErrors(fields) {
+      form.querySelectorAll('.ferr').forEach(function (e) { e.textContent = fields[e.dataset.for] || ''; });
+      var first = Object.keys(fields)[0], el = first && form.querySelector('[data-for="' + first + '"]');
+      if (el) el.closest('.form-group, .doc, fieldset').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = document.getElementById('enrollBtn'), msg = document.getElementById('formErr'); msg.textContent = '';
+      var el = form.elements, body = {
+        name: el.name.value, phone: el.phone.value, dob: el.dob.value, email: el.email.value, address: el.address.value,
+        college: el.college.value, course: el.course.value, move_in_date: el.move_in_date.value,
+        parent_name: el.parent_name.value, parent_relation: el.parent_relation.value, parent_phone: el.parent_phone.value,
+        aadhaar_last4: el.aadhaar_last4.value, docs: docs, rules_accepted: el.rules_accepted.checked, data_consent: el.data_consent.checked,
+        parent_consent: el.parent_consent.checked, website_url: el.website_url.value, ref: ref
+      };
+      btn.disabled = true; btn.textContent = 'Submitting…';
+      fetch('/api/enroll', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { r: r, j: j }; }); })
+        .then(function (x) {
+          if (x.r.ok) { form.hidden = true; document.getElementById('enrollDone').hidden = false; window.scrollTo(0, 0); if (window.gtag) gtag('event', 'enrollment_submitted'); return; }
+          if (x.r.status === 422 && x.j.fields) { showErrors(x.j.fields); msg.textContent = 'Please correct the highlighted fields.'; }
+          else msg.textContent = x.r.status === 413 ? 'The photos are too large. Please take new photos and try again.' : 'Could not submit right now. Please try again, or WhatsApp us on +91 99223 33305.';
+        })
+        .catch(function () { msg.textContent = 'No connection. Please check your internet and try again.'; })
+        .then(function () { btn.disabled = false; btn.textContent = 'Submit enrollment'; });
+    });
+  })();
+  </script>
+</Layout>

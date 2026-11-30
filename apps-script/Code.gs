@@ -6,7 +6,7 @@
  *   2. Reporting API (original): GET ?token=...&action=occupancy|pending_payments|recent_leads,
  *      reading the Tenants, Payments, Properties and Leads tabs (token in Script Properties: API_TOKEN).
  *   3. Admin portal storage (new): POST with "token", "action" and "tab" -> reads/writes the
- *      "Pipeline", "Pipeline events" and "Beds" tabs. It never touches the tabs above.
+ *      "Pipeline", "Pipeline events", "Beds" and "Enrollments" tabs. It never touches the tabs above.
  *
  * Deploy with Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
  * Existing deployments keep running their own version untouched, so the website webhook and the
@@ -152,7 +152,10 @@ const PORTAL_TABS = {
     'source', 'utm_source', 'utm_medium', 'utm_campaign', 'consent_version', 'status', 'notes', 'updated_at',
     'city', 'region', 'device', 'visit_at', 'bed_id', 'lost_reason', 'contacted_at', 'repeats'] },
   events: { sheet: 'Pipeline events', columns: ['ts', 'type', 'action', 'page'] },
-  beds: { sheet: 'Beds', columns: ['bed_id', 'room', 'status', 'lead_id', 'resident', 'free_from', 'notes', 'updated_at'] }
+  beds: { sheet: 'Beds', columns: ['bed_id', 'room', 'status', 'lead_id', 'resident', 'free_from', 'notes', 'updated_at'] },
+  enrollments: { sheet: 'Enrollments', columns: ['id', 'created_at', 'status', 'name', 'phone', 'dob', 'email', 'address', 'college', 'course',
+    'parent_name', 'parent_relation', 'parent_phone', 'move_in_date', 'aadhaar_last4', 'docs', 'minor', 'parent_consent',
+    'consent_version', 'lead_id', 'bed_id', 'rent', 'deposit', 'rent_due_day', 'notes', 'reviewed_at', 'updated_at'] }
 };
 const PORTAL_MAX_ROWS = 20000;
 
