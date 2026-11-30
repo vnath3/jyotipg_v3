@@ -81,8 +81,9 @@ const {
           ['/#gallery', '📸', 'Gallery'],
           ['/#faq', '❓', 'FAQ'],
           ['/admissions-contact', '📝', 'Admissions'],
+          ['/enroll/', '📋', 'Resident enrollment form'],
         ].map(([href, icon, label]) => (
-          <a href={href} aria-current={(href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.replace(/\/$/, '') === href) ? 'page' : undefined}><span class="di" aria-hidden="true">{icon}</span>{label}<span class="dchev" aria-hidden="true">›</span></a>
+          <a href={href} aria-current={(href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.replace(/\/$/, '') === href.replace(/\/$/, '')) ? 'page' : undefined}><span class="di" aria-hidden="true">{icon}</span>{label}<span class="dchev" aria-hidden="true">›</span></a>
         ))}
       </nav>
       <button class="btn-primary drawer-cta" data-modal="availability">Check availability</button>
@@ -91,7 +92,6 @@ const {
         <a class="drawer-pill wa" href="https://wa.me/919922333305" target="_blank" rel="noopener">💬 WhatsApp</a>
       </div>
       <button class="drawer-jyoti" type="button" data-open-chat><span class="dj-face" aria-hidden="true">🪔</span><span><b>Ask Jyoti</b><small>Quick answers, book a visit</small></span></button>
-      <a class="drawer-small" href="/enroll/">Joining us? Fill the enrollment form →</a>
     </div>
     <div class="nav-overlay" id="navOverlay"></div>
   </nav>
@@ -115,6 +115,7 @@ const {
           <a href="/safety-and-hygiene">Safety & Hygiene</a>
           <a href="/meals-and-facilities">Meals & Facilities</a>
           <a href="/admissions-contact">Admissions</a>
+          <a href="/enroll/">Resident enrollment form</a>
           <a href="/girls-pg-near-deogiri-college-osmanpura">Near Deogiri College</a>
           <a href="/girls-pg-near-diems-osmanpura">Near DIEMS Engineering</a>
           <a href="/osmanpura-student-neighbourhood-guide">Osmanpura Student Guide</a>

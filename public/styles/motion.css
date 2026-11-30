@@ -214,7 +214,7 @@ body.nav-open .drawer-links a, body.nav-open .drawer-hi, body.nav-open .drawer-c
 body.nav-open .drawer-links a:nth-child(1) { animation-delay: .06s; } body.nav-open .drawer-links a:nth-child(2) { animation-delay: .1s; }
 body.nav-open .drawer-links a:nth-child(3) { animation-delay: .14s; } body.nav-open .drawer-links a:nth-child(4) { animation-delay: .18s; }
 body.nav-open .drawer-links a:nth-child(5) { animation-delay: .22s; } body.nav-open .drawer-links a:nth-child(6) { animation-delay: .26s; }
-body.nav-open .drawer-links a:nth-child(7) { animation-delay: .3s; }
+body.nav-open .drawer-links a:nth-child(7) { animation-delay: .3s; } body.nav-open .drawer-links a:nth-child(8) { animation-delay: .34s; }
 body.nav-open .drawer-cta { animation-delay: .34s; } body.nav-open .drawer-row { animation-delay: .38s; } body.nav-open .drawer-jyoti { animation-delay: .42s; }
 .drawer-cta { width: 100%; justify-content: center; margin-top: 16px; }
 .drawer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
