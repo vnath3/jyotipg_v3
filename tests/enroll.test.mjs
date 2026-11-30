@@ -180,3 +180,10 @@ test('Code.gs Enrollments columns match the app', async () => {
   assert.equal(ctx.PORTAL_TABS.enrollments.sheet, 'Enrollments');
   assert.equal(ctx.PORTAL_TABS.enrollments.columns.join(), ENROLL_COLUMNS.join());
 });
+
+test('the Jyoti chat books visits as form_type "chat"', async () => {
+  const { validateLead } = await import('../lib/leads/validate.mjs');
+  const r = validateLead({ name: 'Riya', phone: '+919876543210', college: 'diems', move_in: 'next_month', form_type: 'chat' });
+  assert.equal(r.ok, true);
+  assert.deepEqual([r.value.form_type, r.value.channel, r.value.college], ['chat', 'website', 'diems']);
+});

@@ -42,15 +42,6 @@ window.addEventListener('scroll', () => {
   });
 });
 
-const dismissWa = document.getElementById('dismissWa');
-if (dismissWa) {
-  dismissWa.addEventListener('click', () => {
-    document.getElementById('stickyWa').style.display = 'none';
-    document.body.classList.add('wa-dismissed');
-    if (typeof gtag !== 'undefined') gtag('event', 'sticky_wa_dismissed');
-  });
-}
-
 // Every contact tap, including plain text links (the button-only listener
 // above missed inline WhatsApp/call links). One event name, so GA4 can
 // report contact intent by method and page.
@@ -72,14 +63,4 @@ document.addEventListener('click', function (e) {
   });
 });
 
-// Honest scarcity: once beds are set up in the dashboard, the banner shows the real free count.
-(function () {
-  const text = document.getElementById('stickyWaText');
-  if (!text || !window.fetch) return;
-  fetch('/api/availability').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    if (!d || !d.configured) return;
-    if (d.free === 0) text.textContent = 'Fully booked now · Ask about the next vacancy';
-    else if (d.free <= 3) text.textContent = 'Only ' + d.free + ' bed' + (d.free === 1 ? '' : 's') + ' left · Book your visit today';
-    else text.textContent = d.free + ' beds available · Book your visit today';
-  }).catch(function () {});
-})();
+// The live bed count is now shown by the Jyoti mascot (scripts/mascot.js).

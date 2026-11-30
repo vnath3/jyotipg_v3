@@ -1,34 +1,38 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap');
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  /* Warm, editorial neutrals — cream rather than white, deep forest-green
-     rather than teal-SaaS green, a richer terracotta CTA. Chosen for a
-     family-trust read (parents vetting safety), not a booking-app read. */
-  --color-bg-base: #FAF4EC;
-  --color-bg-white: #FFFDF9;
-  --color-bg-subtle: #F2E8D9;
-  --color-primary: #1C4F3E;
-  --color-primary-hover: #15392D;
-  --color-primary-light: #3F8468;
-  --color-primary-pale: #E6EFE8;
-  --color-cta: #B35E27;
-  --color-cta-hover: #964C1D;
-  --color-cta-light: #F7E9D6;
-  --color-text-primary: #2A211A;
-  --color-text-secondary: #5F5248;
-  --color-text-muted: #8C8072;
-  --color-border: #E6DBC8;
-  --color-border-strong: #CBB999;
+  /* v4: colours taken from the Jyoti PG logo. Violet = trust and calm,
+     sunny yellow = warmth and energy (the logo's little dot). Text colours
+     keep at least 5:1 contrast on the light backgrounds. */
+  --color-bg-base: #FBF8FF;
+  --color-bg-white: #FFFFFF;
+  --color-bg-subtle: #F3EDFC;
+  --color-primary: #5B2EA6;
+  --color-primary-hover: #47228A;
+  --color-primary-light: #8B67D9;
+  --color-primary-pale: #EFE7FB;
+  --color-cta: #6D3BD1;
+  --color-cta-hover: #5B2EA6;
+  --color-cta-light: #F1EAFB;
+  --color-accent: #FFB547;
+  --color-accent-soft: #FFF3DC;
+  --color-text-primary: #1E1530;
+  --color-text-secondary: #4F4563;
+  --color-text-muted: #6E6485;
+  --color-border: #E7DFF5;
+  --color-border-strong: #CDBFE6;
   --font-main: 'Inter', sans-serif;
-  --font-display: 'Fraunces', 'Georgia', serif;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  --font-display: 'Bricolage Grotesque', 'Inter', sans-serif;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
   --radius-pill: 999px;
-  --shadow-card: 0 2px 10px rgba(42, 33, 26, 0.07);
-  --shadow-card-hover: 0 10px 28px rgba(42, 33, 26, 0.12);
+  --shadow-card: 0 2px 12px rgba(59, 31, 115, 0.07);
+  --shadow-card-hover: 0 14px 34px rgba(59, 31, 115, 0.14);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.2, 1.4, .4, 1);
   --transition: 0.2s ease;
 }
 
@@ -49,8 +53,8 @@ a { color: inherit; }
 h1, h2, h3,
 .section-heading, .pricing-price, .stat-number, .navbar-logo, .sidebar-price {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .container {

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout
+  map={true}
   title="Jyoti Girls PG | Safe Stay Near Deogiri College, Osmanpura"
   description="Family-run girls PG near Deogiri College and DIEMS in Osmanpura, Chhatrapati Sambhajinagar. Twin sharing only, ₹5,000 per bed/month. The owner's family lives on site. WhatsApp to book."
   canonical="https://jyotipg.netlify.app/"
@@ -159,11 +160,12 @@ import Layout from '../layouts/Layout.astro';
 
   <!-- Hero -->
   <section class="hero">
+    <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span><span class="blob b3" aria-hidden="true"></span>
     <div class="container">
       <div class="hero-grid">
         <div class="hero-content">
           <span class="hero-eyebrow">Safe stay · Osmanpura, Sambhaji Nagar</span>
-          <h1>A homely, secure PG for girls near Deogiri College</h1>
+          <h1>A homely, secure PG for <span class="hl">girls</span> near Deogiri College</h1>
           <p class="hero-sub">Twin sharing only · ₹5,000 per bed/month · Walking distance from Deogiri College &amp; DIEMS engineering college</p>
           <div class="hero-buttons">
             <button class="btn-primary" data-modal="availability">Check availability</button>
@@ -217,8 +219,8 @@ import Layout from '../layouts/Layout.astro';
     <div class="container">
       <span class="section-eyebrow">Simple, transparent pricing</span>
       <h2 class="section-heading">One simple plan — twin sharing only</h2>
-      <div class="pricing-grid" style="max-width:420px;">
-        <div class="card pricing-card featured">
+      <div class="pricing-v4">
+        <div class="card pricing-card featured reveal">
           <span class="badge badge-teal">Twin sharing</span>
           <div class="pricing-price">₹5,000</div>
           <div class="pricing-period">per bed, per month</div>
@@ -228,9 +230,23 @@ import Layout from '../layouts/Layout.astro';
             <li>Own bed, wardrobe &amp; study table</li>
             <li>Power backup &amp; RO water</li>
             <li>Weekly cleaning by our staff</li>
-            <li>Deposit: one month's rent</li>
+            <li>CCTV cameras</li>
           </ul>
           <button class="btn-primary" data-modal="availability" style="width:100%;">Check availability</button>
+        </div>
+        <div class="pricing-side">
+          <div class="card movein reveal" style="--d:1">
+            <h3>What you pay when you move in</h3>
+            <div class="movein-row"><span>First month's rent</span><b>₹5,000</b></div>
+            <div class="movein-row"><span>Deposit (one month's rent)</span><b>₹5,000</b></div>
+            <div class="movein-row total"><span>Total at move-in</span><b>₹10,000</b></div>
+            <p class="movein-note">The deposit is returned when you leave with 30 days' notice, or adjusted against your last month.</p>
+          </div>
+          <div class="card notinc reveal" style="--d:2">
+            <h3>Not included</h3>
+            <div class="chips"><span class="chip">🍽️ Meals</span><span class="chip">📶 Wi-Fi</span><span class="chip">🧺 Laundry</span></div>
+            <p class="movein-note">Cafés and tiffin services are a 4–6 minute walk. <a href="/meals-and-facilities">See places nearby →</a></p>
+          </div>
         </div>
       </div>
       <p class="pricing-note">Prices exclude meals. Good cafés and tiffin services are a few minutes' walk away.</p>

@@ -152,6 +152,7 @@ dialog{border:0;border-radius:18px;padding:0;max-width:420px;width:calc(100% - 2
     if(l.move_in)b+='<span class="pill amber">'+esc(MOVE[l.move_in]||l.move_in)+'</span>';
     if(l.channel&&l.channel!=='website')b+='<span class="pill grey">'+esc(CHANNEL[l.channel]||l.channel)+'</span>';
     if(l.form_type==='visit')b+='<span class="pill gold">Wants a visit</span>';
+    if(l.form_type==='chat')b+='<span class="pill gold">Booked via Jyoti chat</span>';
     if(overdue)b+='<span class="pill red">Not called · '+mins(Math.round(ageMin))+'</span>';
     if(Number(l.repeats)>0)b+='<span class="pill gold">↻ asked '+(Number(l.repeats)+1)+'×</span>';
     if(l.contacted_at)b+='<span class="pill grey">Called after '+mins(Math.max(0,Math.round((new Date(l.contacted_at)-new Date(l.created_at))/60000)))+'</span>';
