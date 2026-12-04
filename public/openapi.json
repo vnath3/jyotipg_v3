@@ -1,0 +1,103 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Jyoti Girls PG — availability and visit requests",
+    "version": "1.0.0",
+    "description": "For AI assistants helping a female student or her parent find a PG in Osmanpura, Chhatrapati Sambhajinagar. You can check bed availability and ask for a visit. You cannot book or hold a bed: the PG confirms every booking in person after a visit and a token payment. Facts: https://jyotipg.netlify.app/llms.txt"
+  },
+  "servers": [{ "url": "https://jyotipg.netlify.app" }],
+  "paths": {
+    "/api/availability": {
+      "get": {
+        "operationId": "checkAvailability",
+        "summary": "Bed availability and the current offer (counts only, cached 5 minutes)",
+        "responses": {
+          "200": {
+            "description": "Availability. If configured is false, ask the user to WhatsApp the PG.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "configured": { "type": "boolean" },
+                    "total": { "type": "integer" },
+                    "free": { "type": "integer" },
+                    "available_now": { "type": "boolean" },
+                    "next_free_from": { "type": ["string", "null"], "format": "date", "description": "When full, the earliest date a bed is expected to free up, if known" },
+                    "offer": { "$ref": "#/components/schemas/Offer" }
+                  },
+                  "required": ["configured"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/visit-request": {
+      "post": {
+        "operationId": "requestVisit",
+        "summary": "Ask the PG to contact the student or parent and fix a visit. Not a booking.",
+        "description": "Only send this when the user has asked you to and has agreed to be contacted on WhatsApp or by phone. Indian 10-digit mobile numbers only. Limited to 5 requests per hour per caller.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "phone", "consent"],
+                "properties": {
+                  "name": { "type": "string", "minLength": 2, "maxLength": 60, "description": "Student's name" },
+                  "phone": { "type": "string", "description": "Student's or parent's Indian mobile, e.g. +91 98765 43210" },
+                  "parent_phone": { "type": "string", "description": "Optional second number for a parent or guardian" },
+                  "college": { "type": "string", "enum": ["deogiri", "diems", "other"] },
+                  "move_in": { "type": "string", "enum": ["this_month", "next_month", "later"] },
+                  "preferred_visit": { "type": "string", "maxLength": 80, "description": "When they would like to visit, in plain words" },
+                  "message": { "type": "string", "maxLength": 300 },
+                  "agent": { "type": "string", "maxLength": 60, "description": "Name of the assistant sending this, e.g. Gemini" },
+                  "consent": { "type": "boolean", "const": true, "description": "The user agreed to be contacted by the PG on WhatsApp or phone" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Received (status received or already_received). Tell the user next_step.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": { "type": "boolean" },
+                    "status": { "type": "string", "enum": ["received", "already_received"] },
+                    "next_step": { "type": "string" },
+                    "offer": { "$ref": "#/components/schemas/Offer" }
+                  }
+                }
+              }
+            }
+          },
+          "422": { "description": "Missing or invalid fields; see fields for each problem" },
+          "429": { "description": "Too many requests; ask the user to WhatsApp +919922333305 instead" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Offer": {
+        "type": "object",
+        "properties": {
+          "sharing": { "type": "string" },
+          "beds_per_room": { "type": "integer" },
+          "rent_inr_per_month": { "type": "integer" },
+          "deposit_months": { "type": "number" },
+          "meals_included": { "type": "boolean" },
+          "audience": { "type": "string" },
+          "enquire": { "type": "object" }
+        }
+      }
+    }
+  }
+}

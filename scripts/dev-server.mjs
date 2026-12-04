@@ -4,7 +4,7 @@ import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { handleEvent, handleAdmin, handleAvailability, handleEnroll } from '../lib/leads/handlers.mjs';
+import { handleEvent, handleAdmin, handleAvailability, handleEnroll, handleVisitRequest } from '../lib/leads/handlers.mjs';
 import { getDocStore } from '../lib/leads/docs.mjs';
 import { getStore } from '../lib/leads/runtime.mjs';
 import { handler as submitLead } from '../netlify/functions/submit-lead.mjs';
@@ -32,7 +32,7 @@ http.createServer(async (req, res) => {
     }
     if (url.pathname.startsWith('/api/')) {
       const request = new Request(url, { method: req.method, headers: req.headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : raw });
-      const h = url.pathname.startsWith('/api/admin') ? handleAdmin : url.pathname === '/api/event' ? handleEvent : url.pathname === '/api/availability' ? handleAvailability : url.pathname === '/api/enroll' ? handleEnroll : null;
+      const h = url.pathname.startsWith('/api/admin') ? handleAdmin : url.pathname === '/api/event' ? handleEvent : url.pathname === '/api/availability' ? handleAvailability : url.pathname === '/api/enroll' ? handleEnroll : url.pathname === '/api/visit-request' ? handleVisitRequest : null;
       return send(res, h ? await h(request, { store, docs }) : new Response('Not found', { status: 404 }));
     }
     let file = path.join(root, decodeURIComponent(url.pathname));

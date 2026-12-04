@@ -6,9 +6,9 @@ import path from 'node:path';
 import { validateLead, validateEvent, validateLeadUpdate, validateBed, normalizePhone } from '../lib/leads/validate.mjs';
 import { sha256, createLimiter } from '../lib/leads/auth.mjs';
 import { createFileStore, newLead, createStore } from '../lib/leads/store.mjs';
-import { handleAdmin, handleEvent, handleAvailability, saveWebsiteLead, limiters } from '../lib/leads/handlers.mjs';
+import { handleAdmin, handleEvent, handleAvailability, handleVisitRequest, saveWebsiteLead, limiters } from '../lib/leads/handlers.mjs';
 import { summarize } from '../lib/leads/stats.mjs';
-import { OFFER } from '../lib/leads/config.mjs';
+import { OFFER, AGENT_LIMITS } from '../lib/leads/config.mjs';
 
 const env = { ADMIN_PASSWORD_SHA256: sha256('correct horse battery'), SESSION_SECRET: 'x'.repeat(40) };
 const SITE = 'https://jyotipg.netlify.app';
@@ -202,4 +202,55 @@ test('createStore picks Apps Script, local file, or nothing', () => {
   assert.equal(createStore({}), null);
   assert.equal(createStore({ LOCAL_STORE: '1', LOCAL_STORE_DIR: tmpdir() }).kind, 'file');
   assert.equal(createStore({ LEADS_APPS_SCRIPT_URL: 'https://script.google.com/x', LEADS_APPS_SCRIPT_TOKEN: 't' }).kind, 'apps-script');
+});
+
+const visitReq = (body, ip = '1.2.3.4', method = 'POST') => req('/api/visit-request', { method, body, headers: { origin: 'https://agent.example', 'x-nf-client-connection-ip': ip } });
+const resetAgent = () => { limiters.agent = createLimiter(AGENT_LIMITS.per_ip_per_hour, 3600000); };
+const goodVisit = { name: 'Riya Deshmukh', phone: '+91 98765 43210', college: 'deogiri', move_in: 'next_month', parent_phone: '9822012345', preferred_visit: 'Saturday morning', agent: 'Gemini', consent: true };
+
+test('visit-request: saves an agent lead, never books, allows any origin', async () => {
+  const store = await freshStore(); resetAgent();
+  const res = await handleVisitRequest(visitReq(goodVisit), { store });
+  assert.equal(res.status, 202);
+  assert.equal(res.headers.get('access-control-allow-origin'), '*');
+  const body = await res.json();
+  assert.equal(body.status, 'received');
+  assert.match(body.next_step, /not a booking/);
+  const [lead] = await store.listLeads();
+  assert.deepEqual([lead.channel, lead.status, lead.form_type, lead.phone, lead.bed_id], ['agent', 'new', 'visit', '9876543210', '']);
+  assert.match(lead.notes, /AI assistant \(Gemini\).*parent 9822012345.*Saturday morning/);
+  assert.equal((await handleVisitRequest(visitReq(undefined, '1.2.3.4', 'OPTIONS'), { store })).status, 204);
+  assert.equal((await handleVisitRequest(visitReq(undefined, '1.2.3.4', 'GET'), { store })).status, 405);
+});
+
+test('visit-request: consent and valid phones required', async () => {
+  const store = await freshStore(); resetAgent();
+  const noConsent = await handleVisitRequest(visitReq({ ...goodVisit, consent: undefined }), { store });
+  assert.equal(noConsent.status, 422);
+  assert.ok((await noConsent.json()).fields.consent);
+  const bad = await (await handleVisitRequest(visitReq({ ...goodVisit, phone: '12345', parent_phone: '999' }), { store })).json();
+  assert.ok(bad.fields.phone && bad.fields.parent_phone);
+  assert.equal((await store.listLeads()).length, 0);
+});
+
+test('visit-request: repeat number merges into the earlier lead', async () => {
+  const store = await freshStore(); resetAgent();
+  await handleVisitRequest(visitReq(goodVisit), { store });
+  const again = await (await handleVisitRequest(visitReq({ ...goodVisit, preferred_visit: 'Sunday' }), { store })).json();
+  assert.equal(again.status, 'already_received');
+  const leads = await store.listLeads();
+  assert.equal(leads.length, 1);
+  assert.equal(leads[0].repeats, '1');
+});
+
+test('visit-request: per-IP limit and daily cap', async () => {
+  const store = await freshStore(); resetAgent();
+  for (let i = 0; i < AGENT_LIMITS.per_ip_per_hour; i++) await handleVisitRequest(visitReq({ ...goodVisit, phone: `98765000${String(i).padStart(2, '0')}` }), { store });
+  assert.equal((await handleVisitRequest(visitReq(goodVisit), { store })).status, 429);
+  const capped = await freshStore();
+  for (let i = 0; i < AGENT_LIMITS.total_per_day; i++) await capped.addLeadUnique(newLead({ name: 'X', phone: `98760${String(i).padStart(5, '0')}`, channel: 'agent' }), 0);
+  resetAgent();
+  const res = await handleVisitRequest(visitReq(goodVisit, '9.9.9.9'), { store: capped });
+  assert.equal(res.status, 429);
+  assert.equal((await res.json()).error, 'daily_limit');
 });
