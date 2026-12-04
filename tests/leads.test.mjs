@@ -8,6 +8,7 @@ import { sha256, createLimiter } from '../lib/leads/auth.mjs';
 import { createFileStore, newLead, createStore } from '../lib/leads/store.mjs';
 import { handleAdmin, handleEvent, handleAvailability, saveWebsiteLead, limiters } from '../lib/leads/handlers.mjs';
 import { summarize } from '../lib/leads/stats.mjs';
+import { OFFER } from '../lib/leads/config.mjs';
 
 const env = { ADMIN_PASSWORD_SHA256: sha256('correct horse battery'), SESSION_SECRET: 'x'.repeat(40) };
 const SITE = 'https://jyotipg.netlify.app';
@@ -143,15 +144,28 @@ test('admin: full pipeline keeps the bed board in step', async () => {
 
 test('public availability shows counts only, never names', async () => {
   const store = await freshStore();
-  assert.deepEqual(await (await handleAvailability(req('/api/availability'), { store })).json(), { configured: false });
-  assert.deepEqual(await (await handleAvailability(req('/api/availability'), { store: null })).json(), { configured: false });
-  await store.putBed({ bed_id: 'R1-A', status: 'occupied', resident: 'Secret Name' });
+  assert.deepEqual(await (await handleAvailability(req('/api/availability'), { store })).json(), { configured: false, offer: OFFER });
+  assert.deepEqual(await (await handleAvailability(req('/api/availability'), { store: null })).json(), { configured: false, offer: OFFER });
+  await store.putBed({ bed_id: 'R1-A', status: 'occupied', resident: 'Secret Name', free_from: '2027-01-01' });
   await store.putBed({ bed_id: 'R1-B', status: 'free' });
   const res = await handleAvailability(req('/api/availability'), { store });
   const text = await res.text();
-  assert.deepEqual(JSON.parse(text), { configured: true, total: 2, free: 1 });
+  assert.deepEqual(JSON.parse(text), { configured: true, total: 2, free: 1, available_now: true, next_free_from: null, offer: OFFER });
   assert.doesNotMatch(text, /Secret/);
   assert.match(res.headers.get('cache-control'), /max-age=300/);
+  assert.equal(res.headers.get('access-control-allow-origin'), '*');
+});
+
+test('public availability gives the next free date when full', async () => {
+  const store = await freshStore();
+  await store.putBed({ bed_id: 'R1-A', status: 'occupied', resident: 'A', free_from: '2027-02-01' });
+  await store.putBed({ bed_id: 'R1-B', status: 'reserved', resident: 'B', free_from: '2027-01-15' });
+  await store.putBed({ bed_id: 'R2-A', status: 'occupied', resident: 'C' });
+  const body = await (await handleAvailability(req('/api/availability'), { store })).json();
+  assert.equal(body.free, 0);
+  assert.equal(body.available_now, false);
+  assert.equal(body.next_free_from, '2027-01-15');
+  assert.equal(body.offer.rent_inr_per_month, 5000);
 });
 
 test('events: same-origin only, allowlisted, stored', async () => {
