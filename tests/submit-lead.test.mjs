@@ -50,3 +50,9 @@ test('validation and honeypot', async () => {
   assert.equal((await handler({ httpMethod: 'POST', headers: {}, body: '{nope' })).statusCode, 400);
   assert.equal((await handler({ httpMethod: 'GET', headers: {} })).statusCode, 405);
 });
+
+test('one visitor cannot flood the form (per-IP limit)', async () => {
+  const hit = () => handler({ httpMethod: 'POST', headers: { 'x-nf-client-connection-ip': '5.6.7.8' }, body: '{nope' });
+  for (let i = 0; i < 10; i++) assert.equal((await hit()).statusCode, 400);
+  assert.equal((await hit()).statusCode, 429);
+});

@@ -9,7 +9,7 @@
 //
 // ESM export: package.json declares "type": "module", so a CommonJS
 // `exports.handler` fails Netlify's function bundling step.
-import { saveWebsiteLead } from '../../lib/leads/handlers.mjs';
+import { saveWebsiteLead, limiters } from '../../lib/leads/handlers.mjs';
 import { getStore } from '../../lib/leads/runtime.mjs';
 
 const corsHeaders = {
@@ -43,6 +43,9 @@ async function sendToLegacySheet(url, payload) {
 export const handler = async function (event) {
   if (event.httpMethod === 'OPTIONS') return { statusCode: 204, headers: corsHeaders };
   if (event.httpMethod !== 'POST') return reply(405, { error: 'method_not_allowed' });
+  const h = event.headers || {};
+  const ip = String(h['x-nf-client-connection-ip'] || h['x-forwarded-for'] || 'unknown').split(',')[0].trim();
+  if (!limiters.form.take(ip)) return reply(429, { error: 'too_many_requests' });
 
   let payload = {};
   try {

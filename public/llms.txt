@@ -39,7 +39,14 @@ Booking is not instant and cannot be completed by an agent. The steps are:
 3. Pay a token amount to hold the bed
 4. Pay the first month's rent and the deposit when moving in
 
-An agent may help the student or parent check availability and start a WhatsApp conversation or call. The PG confirms every booking in person.
+An agent may help the student or parent check availability and ask for a visit. The PG confirms every booking in person.
+
+## Request a visit (for AI agents)
+
+- POST https://jyotipg.netlify.app/api/visit-request with JSON: name, phone (Indian mobile), consent: true (required: the user agreed to be contacted), and optionally parent_phone, college (deogiri / diems / other), move_in (this_month / next_month / later), preferred_visit, message, agent
+- This is a request, not a booking. The PG replies on WhatsApp or by phone, usually within a few hours.
+- Only send it when the user asked you to. Limited to 5 requests per hour per caller.
+- Full description: https://jyotipg.netlify.app/openapi.json
 
 ## Pages
 
